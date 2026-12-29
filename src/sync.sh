@@ -5,7 +5,7 @@ mkdir -p $R/img $R/kotedzh $R/blender $R/src
 cp hub/index.html $R/index.html
 python3 - <<'P'
 from PIL import Image
-Image.open('hub/T01.jpg').crop((0,0,1280,734)).save('/home/user/cottage-3d/img/budynok.jpg',quality=86)
+Image.open('hub/T01.jpg').crop((0,0,1280,722)).save('/home/user/cottage-3d/img/budynok.jpg',quality=86)
 Image.open('fin/03_living_to_kitchen.png').convert('RGB').save('/home/user/cottage-3d/img/kotedzh.jpg',quality=88)
 P
 cp -r site/. $R/kotedzh/

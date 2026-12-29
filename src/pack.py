@@ -4,6 +4,11 @@ for i in bpy.data.images:
     if 'park' in i.name:
         print(i.size[:]);i.scale(1024,512);i.pack()
 for i in bpy.data.images:
+    b=os.path.basename(i.filepath.replace('\\','/'))[:-4];j=f'/home/user/w/texj/{b}.jpg'
+    if b and os.path.exists(j):
+        i.unpack(method='REMOVE') if i.packed_file else 0;i.filepath=j;i.reload();i.pack()
+    print(i.name,i.size[:],i.packed_file.size if i.packed_file else 0)
+for i in bpy.data.images:
     if i.packed_file:i.filepath='//'+os.path.basename(i.filepath.replace('\\','/')) if i.filepath else ''
 S=bpy.context.scene;src=open('/home/user/w/render.py').read();ns={}
 s=src[src.index('Z2,Z3,ZB'):src.index("sc.render.engine")]
