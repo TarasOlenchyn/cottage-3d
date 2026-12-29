@@ -91,7 +91,7 @@ def sofa(x,d,z,rot,side=1):
             cush('подушка спинки',p+.01,q-.01,.13,.36,.45,.85,S,.3)
 def cushion(x,d,z,rot,M,s=.45,tilt=70):
     with at('Подушка (декор)',x,d,z,rot):
-        o=cush('подушка',-s/2,s/2,-.075,.075,-s/2,s/2,M,.45);o.matrix_world=o.matrix_world@Matrix.Rotation(math.radians(-18),4,'X')
+        o=pillow('подушка',s,s,.17,M);o.matrix_world=o.matrix_world@Matrix.Rotation(math.radians(-18),4,'X')
 def oja(x,d,z,black=True,lm=2100,k=3000,rnd=True):
     M=BLACK if black else WHITE
     with at('Nordlux Oja 42 Ø424x23' if rnd else 'Nordlux Oja 29 Square IP54 294x294x23',x,d,z):
@@ -133,13 +133,13 @@ def nswitch(x,d,z,rot):
     with at('Schneider Electric Asfora вимикач (антрацит)',x,d,z,rot):box('рамка',-.04,.04,0,.008,-.04,.04,BLKP,.003);box('клавіша',-.027,.027,.007,.011,-.027,.027,BLKP,.002)
 def basin(x,d,z,rot,M=OAKH):
     with at('Geberit Smyle Square 500.256.01.8 500x410x160 + тумба',x,d,z,rot):
-        box('умивальник',-.25,.25,0,.41,.70,.86,CER,.018,4);box('чаша',-.205,.205,.1,.37,.858,.8615,mat('Тінь чаші',(.62,.62,.61),.1,coat=.6),.03,4)
+        vessel('умивальник',-.25,.25,0,.41,.70,.86,(.045,.045,.11,.035),.115,CER);cyl('злив',0,.215,.7455,.7475,.022,CHR)
         box('тумба',-.24,.24,0,.38,.28,.695,M,.003);box('шов',-.24,.24,.379,.3815,.486,.489,BLACK)
         cyl('змішувач',0,.055,.86,.98,.018,BLACK);tube('вилив',[(0,.055,.96),(0,.12,.97),(0,.17,.955)],.011,BLACK);tube('важіль',[(0,.055,.982),(0,.03,1.02)],.006,BLACK)
 def mirror(x,d,z,rot,r=.3):
     with at('Geberit Option Round Ø600 LED',x,d,z,rot):
         cyl('корпус',0,0,0,.025,r-.03,BLACK,axis='d',seg=64);cyl('дзеркало',0,0,.027,.034,r,MIR,axis='d',seg=64);tube('LED',[(r*.93*math.cos(a*math.pi/12),.0345,r*.93*math.sin(a*math.pi/12)) for a in range(24)],.005,LEDM(4000,9),cyclic=True)
-        light('LED','AREA',0,.06,0,1200,4000,.5,(math.pi/2,0,0))
+        o=light('LED','AREA',0,.06,0,1100,4000,2*r-.04,(-math.pi/2,0,0));o.visible_glossy=False;tube('LED позаду',[((r-.02)*math.cos(a*math.pi/12),.012,(r-.02)*math.sin(a*math.pi/12)) for a in range(24)],.005,LEDM(4000,9),cyclic=True)
 def wc(x,d,z,rot):
     with at('Geberit iCon Rimfree 355x530 + Sigma20',x,d,z,rot):
         box('інсталяція Geberit Duofix',-.40,.40,0,.16,0,1.14,TILEB if z>1 else TILE);box('полиця',-.40,.40,-.0,.165,1.14,1.16,OAKH,.002)
@@ -184,14 +184,14 @@ def bed(x,d,z,rot,w=1.96,L=2.09,hh=1.0,name='IKEA MALM 180x200 104.833.33 (2090x
         box('узголів’я',-w/2,w/2,0,.05,0,hh,M,.004)
         for s in(-1,1):box('царга',s*w/2 if s<0 else w/2-.05,-w/2+.05 if s<0 else w/2,.05,L,.05,.38,M,.004)
         box('ізніжжя',-w/2+.05,w/2-.05,L-.04,L,.05,.38,M,.004)
-        mw=w-.16;box('матрац',-mw/2,mw/2,.05,L-.05,.22,.50,LINEN,.05,5);cush('ковдра',-mw/2-.07,mw/2+.07,.62,L-.0,.40,.66,LINEN,.12)
-        box('плед',-mw/2-.075,mw/2+.075,L-.62,L-.12,.30,.645,THROW,.05,5)
+        mw=w-.16;box('матрац',-mw/2,mw/2,.05,L-.05,.22,.50,LINEN,.05,5);duvet('ковдра',-mw/2-.012,mw/2+.012,.60,L-.055,.50,.24,LINEN)
+        duvet('плед',-mw/2-.032,mw/2+.032,L-.66,L-.20,.545,.27,THROW,foot=False,amp=.7,th=.02)
         k=2 if two else 1
         for i in range(k):
             c=(i-(k-1)/2)*mw/k;p=mw/k-.12
-            cush('подушка',c-p/2,c+p/2,.07,.48,.50,.68,LINEN,.35)
+            o=pillow('подушка',p,.46,.19,LINEN);o.matrix_world=o.matrix_world@Matrix.Translation((c,-.30,.585))@Matrix.Rotation(math.radians(-83),4,'X')
             with at('Подушка',c,.2,.80,0):
-                o=cush('подушка',-p/2+.03,p/2-.03,-.08,.08,-.2,.2,[SOFA,GRN][z<5],.4);o.matrix_world=o.matrix_world@Matrix.Rotation(math.radians(-20),4,'X')
+                o=pillow('подушка',min(.5,p-.06),.45,.16,[SOFA,GRN][z<5]);o.matrix_world=o.matrix_world@Matrix.Rotation(math.radians(-20),4,'X')
 def nightstand(x,d,z,rot):
     with at('IKEA MALM комод 2 шухляди 400x480x550',x,d,z,rot):
         box('корпус',-.20,.20,0,.46,.0,.55,OAKH,.002)
@@ -232,7 +232,7 @@ def bunk(x,d,z,rot):
             for e in(.01,L-.035):
                 for q in(0,.17,.34):box('торцева планка',-w/2+.07,w/2-.07,e,e+.025,z0-.07+q,z0+.03+q,P,.003)
             for i in range(14):box('ламель',-w/2+.03,w/2-.03,.10+.14*i,.15+.14*i,z0-.03,z0-.012,P)
-            box('матрац',-.44,.44,.045,L-.045,z0-.01,z0+.12,LINEN,.04,4);cush('ковдра',-.45,.45,.62,L-.04,z0+.06,z0+.20,LINEN,.12);box('плед',-.452,.452,1.40,1.88,z0+.05,z0+.195,THROW if rl else GRN,.04,4);cush('подушка',-.33,.33,.08,.48,z0+.11,z0+.25,LINEN,.35)
+            box('матрац',-.44,.44,.045,L-.045,z0-.01,z0+.12,LINEN,.04,4);duvet('ковдра',-.40,.40,.60,L-.06,z0+.12,.06,LINEN,foot=False,amp=.8);duvet('плед',-.405,.405,1.30,1.86,z0+.16,.06,THROW if rl else GRN,foot=False,amp=.6,th=.018);o=pillow('подушка',.66,.44,.15,LINEN);o.matrix_world=o.matrix_world@Matrix.Translation((0,-.30,z0+.19))@Matrix.Rotation(math.radians(-85),4,'X')
         for a in(-w/2+.005,w/2-.03):
             for q in(1.27,1.42):box('борт',a,a+.025,.045,L-.045 if a<0 else 1.50,q,q+.08,P,.003)
         with at('драбина',w/2+.012,1.77,0):

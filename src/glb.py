@@ -38,6 +38,7 @@ for c in D.collections:
     if not k:continue
     for o in c.objects:
         if o.type not in('MESH','CURVE'):continue
+        if 'трава' in o.name:continue
         n=o.name.split(' · ')[0]
         while len(n)>4 and n[-4]=='.' and n[-3:].isdigit():n=n[:-4]
         G[(k,n)].append(o)

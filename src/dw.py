@@ -22,9 +22,17 @@ def styles(b):
     SM=PS('s',parent=B,fontSize=BS*.88,leading=BS*1.1)
     TH=PS('th',parent=SM,fontName='LB',textColor=H('#ffffff'))
 styles(10.6)
-N=[0];TOT=13
+N=[0];TOT=13;YL=[None]
+TH_={2:['18_gym','22_workshop'],3:['03_living_to_kitchen','07_living_tv'],4:['12_kids','15_master'],5:['20_lounge','17_wardrobe'],7:['23_door_closed','24_door_open'],8:['10_bath1','14_bath2'],11:['01_facade'],12:['11_corridor2']}
+def thumbs():
+    import os;from PIL import Image as Im
+    if N[0] not in TH_ or not YL[0]:return
+    x,y,w=YL[0];L=[f'web/{n}.jpg' for n in TH_[N[0]] if os.path.exists(f'web/{n}.jpg')];H0=y-4*mm-18*mm
+    if not L or H0<30*mm:return
+    A=[(lambda s:s[0]/s[1])(Im.open(p).size) for p in L];g=4*mm;h=min(H0,(w-g*(len(L)-1))/sum(A))
+    for p,a in zip(L,A):c.drawImage(p,x,y-4*mm-h,a*h,h);x+=a*h+g
 def page(t,scale=''):
-    if N[0]:c.showPage()
+    if N[0]:thumbs();c.showPage()
     N[0]+=1;c.setStrokeColor(H('#333333'));c.setLineWidth(.8);c.rect(10*mm,8*mm,PW-18*mm,PH-16*mm)
     c.setFillColor(H('#3a2a20'));c.rect(10*mm,PH-20*mm,PW-18*mm,12*mm,fill=1,stroke=0);c.setFillColor(H('#ffffff'));c.setFont('LB',14);c.drawString(15*mm,PH-16*mm,t);c.setFont('L',9);c.drawRightString(PW-13*mm,PH-16*mm,f'{scale}    аркуш {N[0]} з {TOT}')
     x=15*mm;c.setFont('L',7)
@@ -42,7 +50,7 @@ def flow(items,x,y,w,ymin=16*mm):
         _,h=it.wrap(w,1000*mm)
         if y-h<ymin:print('OVERFLOW',N[0],round((ymin-(y-h))/mm))
         it.drawOn(c,x,y-h);y-=h+4
-    return y
+    YL[0]=(x,y,w);return y
 def tab(rows,w,st=None):return('T',rows,w)
 def mk(it,w):
     if isinstance(it,str):return Paragraph(it[1:],HD) if it[0]=='#' else Paragraph(it,B)
@@ -384,4 +392,4 @@ flow(['#Мої ідеї: познач «так» або «ні»',tab([['№','�
 'Позиції 1–4 та 6–8 уже показано в моделі, щоб було видно, як це виглядає. Якщо скажеш «ні», приберу.',
 '#Розбіжності в документах','План показує 2 сходинки ґанку, на фото їх близько 7: у моделі зроблено за фото.','Приміщення 3,2 м² на 2 поверсі названо гардеробом, але там є каналізація.',
 '#Точність','Мої обміри зроблено за фотографіями з перевіркою на відомих розмірах. Вони придатні для ескізу й бюджету. Замовляти меблі, скло й двері лише після обміру на місці.'],TX-25*mm,YT,TWD+25*mm)
-c.save();print('pages',N[0])
+thumbs();c.save();print('pages',N[0])

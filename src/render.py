@@ -35,6 +35,15 @@ V={
 'A1_floor1':((2.785,13.5,24),(2.785,3.95,0),76,5/6,.9,0,.6,'ax:1 поверх'),
 'A2_floor2':((2.785,13.5,Z2+24),(2.785,3.95,Z2),76,5/6,.9,0,.6,'ax:2 поверх'),
 'A3_attic':((2.785,13.5,Z3+24),(2.785,3.95,Z3),76,5/6,.9,0,.6,'ax:Мансарда'),
+'25_dining':((1.95,3.80,1.45),(3.15,1.75,1.12),23,16/10,8,0,1.8,'day'),
+'26_oven_hob':((4.72,2.50,1.38),(4.12,4.15,.74),23,16/10,7,0,1.8,'day'),
+'27_corridor3':((2.72,1.62,Z3+1.55),(5.0,2.35,Z3+1.12),17,16/10,2.5,0,1.5,'day'),
+'28_entrance':((3.9,13.6,.55),(1.65,7.8,.18),29,16/10,1.0,3.2,-.1,'ext'),
+'29_gutter':((4.6,13.6,5.2),(1.0,8.2,6.3),30,16/10,1.0,3.2,-.1,'ext'),
+'30_basin1':((1.42,.95,1.55),(.12,1.80,1.12),19,4/5,.5,0,1.5,'day'),
+'31_basin2':((1.42,.98,Z2+1.55),(.12,1.83,Z2+1.12),19,4/5,.5,0,1.5,'day'),
+'32_hall_door':((1.25,6.78,1.5),(.85,2.6,1.25),19,4/5,2,0,1.6,'day'),
+'33_desks':((3.95,6.75,Z2+1.35),(5.5,5.35,Z2+.92),22,16/10,3.5,0,1.0,'day'),
 'dbg':((3.4,7.3,1.5),(3.4,1.5,1.2),18,16/10,.8,0,1.6,'day')}
 sc.render.engine='CYCLES';cy=sc.cycles;cy.device='CPU';cy.samples=S;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.02;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE'
 cy.max_bounces=7;cy.diffuse_bounces=4;cy.glossy_bounces=4;cy.transparent_max_bounces=12;cy.transmission_bounces=4;cy.caustics_reflective=False;cy.caustics_refractive=False;cy.sample_clamp_indirect=6;cy.blur_glossy=.5
@@ -82,6 +91,7 @@ for n in names:
     if mode.startswith('ax'):
         sun.data.energy=1.2
     plain(mode.startswith('ax'));sc.view_settings.white_balance_temperature=(6500 if mode[:2]=='ax' else 7600) if mode[:2] in('ax','ex') else (5900 if mode in('day','door') else 4300)
+    hs.inputs['Saturation'].default_value=.32 if mode=='ext' else .6
     # denser glazing of curtains etc untouched
     sc.render.image_settings.file_format='PNG';sc.render.filepath=f'{out}/{n}.png'
     bpy.ops.render.render(write_still=True);print('DONE',n,flush=True)

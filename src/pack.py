@@ -4,6 +4,8 @@ for i in bpy.data.images:
     if 'park' in i.name:
         print(i.size[:]);i.scale(1024,512);i.pack()
 for i in bpy.data.images:
+    if ('otted' in i.name or 'Ottoman' in i.name) and i.size[0]>512:i.scale(512,512);i.pack()
+for i in bpy.data.images:
     b=os.path.basename(i.filepath.replace('\\','/'))[:-4];j=f'/home/user/w/texj/{b}.jpg'
     if b and os.path.exists(j):
         i.unpack(method='REMOVE') if i.packed_file else 0;i.filepath=j;i.reload();i.pack()

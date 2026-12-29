@@ -274,3 +274,27 @@ for s in(-1,1):
     box('пілон',(W if s>0 else -.25)+o,(W+.29 if s>0 else .04)+o,7.27,8.55,ZG-.1,8.3,FACW)
     roof(o-.25,W+o+.25);box('газон',o-.0,W+o+.0,8.5,16,ZG-.3,ZG,GRASS)
 NAME[:]=['']
+
+# трава: пучки стеблин (екземпляри одного меша)
+import random as _r
+GRB=[mat(f'Трава {i}',c,.6) for i,c in enumerate([(.10,.17,.045),(.14,.21,.06),(.19,.23,.085)])]
+def _tuft(seed,n=420,a=.5):
+    R=_r.Random(seed);bm=bmesh.new()
+    for i in range(n):
+        x,y=R.uniform(0,a),R.uniform(0,a);h=R.uniform(.03,.065);t=R.uniform(0,6.28);w=R.uniform(.0016,.003);l=R.uniform(.2,.9)*h;c,s=math.cos(t),math.sin(t)
+        v=[bm.verts.new(q) for q in((x-w*s,y+w*c,0),(x+w*s,y-w*c,0),(x+w*.7*s+l*.35*c,y-w*.7*c+l*.35*s,h*.6),(x-w*.7*s+l*.35*c,y+w*.7*c+l*.35*s,h*.6),(x+l*c,y+l*s,h))]
+        f=bm.faces.new(v[:4]);g=bm.faces.new((v[3],v[2],v[4]));f.material_index=g.material_index=R.choice((0,0,1,1,1,2))
+    me=bpy.data.meshes.new('трава');bm.to_mesh(me);bm.free()
+    for m in GRB:me.materials.append(m)
+    return me
+_T=[_tuft(i) for i in range(5)];_R=_r.Random(3)
+def lawn(x0,x1,d0,d1,k):
+    use(k);x=x0
+    while x<x1-.25:
+        d=d0
+        while d<d1-.25:
+            o=bpy.data.objects.new('Газон · трава',_R.choice(_T));q=_R.randrange(4)*math.pi/2
+            o.matrix_world=Matrix.Translation((x+.25,-d-.25,ZG))@Matrix.Rotation(q,4,'Z')@Matrix.Translation((-.25,-.25,0))@Matrix.Diagonal((1,1,_R.uniform(.8,1.25),1));COL[0].objects.link(o);d+=.5
+        x+=.5
+lawn(2.85,W+.25,8.0,16,'Фасад і ділянка');lawn(-P,-.05,8.6,16,'Сусідні секції (умовно)');lawn(P,P+W,8.6,16,'Сусідні секції (умовно)')
+NAME[:]=['']

@@ -76,15 +76,99 @@ def lathe(n,x,d,z,prof,M,seg=48):
         for i in range(seg):bm.faces.new((a[i],a[(i+1)%seg],b[(i+1)%seg],b[i]))
     bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=1e-5);bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
     return _obj(bm,n,M,True)
-def cush(n,x0,x1,d0,d1,z0,z1,M,e=.35,k=20):
-    """superellipsoid cushion"""
-    bm=bmesh.new();bmesh.ops.create_uvsphere(bm,u_segments=k*2,v_segments=k,radius=1)
+from mathutils import noise as _N
+def _fold(p,seed,amp=1.):
+    """великі нерівності тканини + дрібні складки, м"""
+    q=Vector((p.x+seed*7.3,p.y-seed*3.1,p.z+seed*1.7))
+    big=_N.noise(q*3.2)*.008
+    w=Vector((q.x*9+_N.noise(q*4)*2.2,q.y*4.5,q.z*7));f=(1-abs(_N.noise(w)*2))**3
+    return amp*(big+f*.0055*(.5+.5*_N.noise(q*2.1)+.3))
+_SD=[0]
+def cush(n,x0,x1,d0,d1,z0,z1,M,e=.35,k=44,fold=1.):
+    """подушка: наделіпсоїд зі складками тканини і кантом"""
+    bm=bmesh.new();bmesh.ops.create_uvsphere(bm,u_segments=k*2,v_segments=k,radius=1);_SD[0]+=1
     s=lambda a,p:math.copysign(abs(a)**p,a)
     for v in bm.verts:
         c=v.co.normalized();ph=math.asin(max(-1,min(1,c.z)));th=math.atan2(c.y,c.x)
-        X=s(math.cos(ph),.55)*s(math.cos(th),e);Y=s(math.cos(ph),.55)*s(math.sin(th),e);Z=s(math.sin(ph),.55)
+        X=s(math.cos(ph),.5)*s(math.cos(th),e);Y=s(math.cos(ph),.5)*s(math.sin(th),e);Z=s(math.sin(ph),.6)
         v.co=Vector(((x0+x1)/2+X*(x1-x0)/2,-(d0+d1)/2+Y*(d1-d0)/2,(z0+z1)/2+Z*(z1-z0)/2))
+    bm.normal_update()
+    if fold:
+        for v,o in [(v,v.normal*_fold(v.co,_SD[0],fold)) for v in bm.verts]:v.co+=o
     return _obj(bm,n,M,True)
+def pillow(n,w,h,t,M,k=48,piping=True):
+    """декоративна подушка: тонкі краї, гострі кути, складки від кутів; площина XZ, центр у нулі"""
+    bm=bmesh.new();_SD[0]+=1;sd=_SD[0];S=[]
+    for side in(1,-1):
+        g=[]
+        for i in range(k+1):
+            r=[]
+            for j in range(k+1):
+                u,v=2*i/k-1,2*j/k-1
+                pu,pv=(1-.055*(1-v*v)),(1-.055*(1-u*u))
+                x,z=u*w/2*pv*1.02,v*h/2*pu*1.02
+                b=max(0,(1-u**4))**.55*max(0,(1-v**4))**.55
+                p=Vector((x,0,z));y=t/2*b
+                if 0<i<k and 0<j<k:
+                    rad=(abs(u*v))**1.2;y+=_fold(p,sd+side*.4,1.1)*min(1,b*2)+rad*.006*math.sin(math.atan2(v,u)*14+sd)*b
+                    z-=.012*b*(1-v)*.5
+                r.append(bm.verts.new((x,side*y,z)))
+            g.append(r)
+        for i in range(k):
+            for j in range(k):
+                f=(g[i][j],g[i+1][j],g[i+1][j+1],g[i][j+1]);bm.faces.new(f if side<0 else f[::-1])
+        S.append(g)
+    bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=1e-5);o=_obj(bm,n,M,True)
+    return o
+def duvet(n,x0,x1,d0,d1,z,drop,M,foot=True,amp=1.,k=.022,th=.05):
+    """ковдра: лежить на матраці, краї звисають і хвилюються. z = верх матраца"""
+    R=.05;_SD[0]+=1;sd=_SD[0]
+    W2=(x1-x0)/2;xc=(x0+x1)/2;L=d1-d0;arc=R*math.pi/2
+    def path(s,half): # s від центра; повертає (зсув, спуск, частка звису)
+        a=abs(s);sg=1 if s>=0 else -1
+        if a<=half-R:return s,0,0
+        if a<=half-R+arc:t=(a-half+R)/R;return sg*(half-R+R*math.sin(t)),R*(1-math.cos(t)),0
+        e=a-(half-R+arc);return sg*half,R+e,e/max(drop,.01)
+    su=W2-R+arc+drop-R;nu=int(2*su/k);sv=(L-R+arc+drop-R) if foot else L;nv=int(sv/k);g=[];bm=bmesh.new()
+    for i in range(nu+1):
+        r=[];s=-su+2*su*i/nu
+        for j in range(nv+1):
+            q=sv*j/nv;X,dz,hx=path(s,W2)
+            if foot:Q,dz2,hv=path(q,L)
+            else:Q,dz2,hv=q,0,0
+            Z=max(dz,dz2) if not(hx and hv) else max(dz,dz2)
+            puff=th*min(1,(1-abs(X)/W2)*7+.25)*min(1,j/2.5)*(1-max(hx,hv)*.7)
+            p=Vector((X,-Q,-Z));f=_fold(p*1.0,sd,2.3*amp);wav=.016*math.sin(q*21+3*_N.noise(Vector((q*2,sd,0))))*hx+.014*math.sin(s*19+sd)*hv
+            sx=(1 if X>0 else -1)
+            out=.012
+            v=Vector((xc+X+(sx*(out+wav+f) if dz>R*.6 else 0),-(d0+Q)-((out+wav+f) if dz2>R*.6 else 0),z-Z+(puff+f if max(dz,dz2)<R*.9 else puff*.2)))
+            r.append(bm.verts.new(v))
+        g.append(r)
+    for i in range(nu):
+        for j in range(nv):bm.faces.new((g[i][j],g[i][j+1],g[i+1][j+1],g[i+1][j]))
+    o=_obj(bm,n,M,True);m=o.modifiers.new('товщина','SOLIDIFY');m.thickness=.012;m.offset=-1;return o
+def vessel(n,x0,x1,d0,d1,z0,z1,rim,depth,M,b=.008,e=.35):
+    """ванна/умивальник: корпус з отвором і плавною чашею, без швів"""
+    N=96;hx,hd=(x1-x0)/2,(d1-d0)/2;cx,cd=(x0+x1)/2,(d0+d1)/2;bm=bmesh.new()
+    def ring(ax,ay,p,z):
+        r=[]
+        for i in range(N):
+            t=2*math.pi*i/N;c,s=math.cos(t),math.sin(t);q=(abs(c)**p+abs(s)**p)**(-1/p);r.append(bm.verts.new((cx+c*q*ax,-(cd)+s*q*ay,z)))
+        return r
+    rl,rr,rf,rb=rim
+    ax,ay=hx-(rl+rr)/2,hd-(rf+rb)/2
+    R=[ring(hx-b,hd-b,30,z0),ring(hx,hd,30,z0+b),ring(hx,hd,30,z1-b),ring(hx-b*.3,hd-b*.3,30,z1-b*.3),ring(hx-b,hd-b,30,z1)]
+    sx,sd=(rl-rr)/2,(rf-rb)/2
+    prof=[(1.0,0),(.992,-.004),(.985,-.012),(.965,-.25*depth),(.94,-.6*depth),(.88,-.86*depth),(.76,-.96*depth),(.5,-.99*depth),(.06,-depth)]
+    for k_,(f,dz) in enumerate(prof):
+        r=ring(ax*f,ay*f,5-1.8*k_/len(prof),z1+dz)
+        for v in r:v.co.x+=sx;v.co.y-=sd
+        R.append(r)
+    for a,c in zip(R,R[1:]):
+        for i in range(N):bm.faces.new((a[i],a[(i+1)%N],c[(i+1)%N],c[i]))
+    bm.faces.new(R[-1]);bm.faces.new(R[0][::-1])
+    o=_obj(bm,n,M,True)
+    return o
 def tube(n,pts,r,M,cyclic=False,smooth=True,res=8):
     """pts (x,d,z)"""
     cu=bpy.data.curves.new(n,'CURVE');cu.dimensions='3D';cu.bevel_depth=r;cu.bevel_resolution=4;cu.use_fill_caps=True;cu.resolution_u=res
