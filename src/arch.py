@@ -9,6 +9,17 @@ PLANK=mat('Barlinek Dąb 1-lamel 14x180x725',r=.42,tex='plank.png',tile=(1.45,1.
 OAK=mat('Дуб натуральний',r=.45,tex='oak.png',tile=1.1,bump=.1,tint=(.66,.60,.56))
 OAKH=mat('Дуб (волокно горизонтально)',r=.45,tex='oak.png',tile=1.1,rot=90,bump=.1,tint=(.66,.60,.56))
 WAL=mat('Темний дуб',r=.45,tex='walnut.png',tile=1.1,bump=.1)
+TILEF=mat('Керамограніт з фото власника, 60x60 (формат оцінено)',r=.42,tex='tile_foto.jpg',tile=3.6,bump=.03)
+LAM=mat('Ламінат Quick-Step Impressive IM1854, 1380x190x8',r=.5,tex='lam.png',tile=(1.52,2.76),bump=.05)
+LST=mat('Ламінат IM1854 на сходах (волокно вздовж ширини маршу)',r=.5,tex='lam_step.png',tile=1.3,bump=.05)
+LST2=mat('Ламінат IM1854 на сходах (поворот)',r=.5,tex='lam_step.png',tile=1.3,rot=90,bump=.05)
+RIBM=mat('Argenta Marlen Slat Aspen 40x120, рельєф',r=.55,tex='slat_aspen.png',tile=1.2,bump=.05)
+SLATW=mat('Рейки: шпон темного дуба, як фасади кухні',r=.42,tex='walnut.png',tile=1.1,bump=.08,tint=(1.0,.84,.74))
+def slatemat():
+    M=mat('Slate-Lite Silver Grey, сланець 1,5 мм',r=.62,tex='slate.png',tile=2.44);nt=M.node_tree;p=nt.nodes['Principled BSDF'];p.inputs['Specular IOR Level'].default_value=.55
+    t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(T+'slate_h.png');t.image.colorspace_settings.name='Non-Color'
+    b=nt.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=1;b.inputs['Distance'].default_value=.006;nt.links.new(t.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],p.inputs['Normal']);return M
+SLATE=slatemat()
 TILE=mat('Cerrad Identity Pearl 60x120',r=.35,tex='tile_grey.png',tile=(.6,1.2),bump=.08)
 TILEB=mat('Керамограніт бежевий 60x120',r=.38,tex='tile_beige.png',tile=(.6,1.2),bump=.08)
 BLACK=mat('Чорний матовий метал',(.018,.018,.02),.42,.6)
@@ -135,14 +146,13 @@ slabs(Z2,[(2.66,W,0,.97),(4.54,W,.97,1.47)],None,CEIL,'2 поверх','1 пов
 slabs(Z3,[(2.66,W,0,.97),(4.54,W,.97,1.47)],None,CEIL,'Мансарда','2 поверх',dmax=7.53)
 use('Мансарда',True);NAME[:]=['Стеля'];box('гіпсокартон',0,W,0,7.53,8.70,8.72,CEIL)
 use('1 поверх');NAME[:]=['Підлога']
-box('ялинка',1.69,W,.97,6.87,-.014,0,HERR);box('ялинка',3.0,W,6.87,7.49,-.014,0,HERR);box('ялинка',0,1.69,2.22,4.6,-.014,0,HERR)
-box('плитка передпокою',0,1.69,4.6,7.1,-.014,0,TILE);box('плитка с/в',0,1.55,0,2.1,-.014,0,TILE);box('підсходова',1.69,2.30,0,.97,-.014,0,HERR)
-box('поріг-профіль',0,1.70,4.59,4.61,-.001,.002,BLACK)
+box('плитка',1.69,W,.97,6.87,-.014,0,TILEF);box('плитка',3.0,W,6.87,7.49,-.014,0,TILEF);box('плитка',0,1.69,2.22,4.6,-.014,0,TILEF)
+box('плитка передпокою',0,1.69,4.6,7.1,-.014,0,TILEF);box('плитка с/в',0,1.55,0,2.1,-.014,0,TILEF);box('підсходова',1.69,2.30,0,.97,-.014,0,TILEF)
 use('2 поверх');NAME[:]=['Підлога']
-box('паркет',1.68,W,1.47,2.11,Z2-.014,Z2,PLANK);box('паркет',1.68,4.54,.97,1.47,Z2-.014,Z2,PLANK);box('паркет',1.68,2.66,0,.97,Z2-.014,Z2,PLANK)
-box('паркет',0,2.86,2.11,6.87,Z2-.014,Z2,PLANK);box('паркет',2.86,W,2.11,7.49,Z2-.014,Z2,PLANK);box('плитка с/в',0,1.55,0,2.11,Z2-.014,Z2,TILEB)
+box('ламінат',1.68,W,1.47,2.11,Z2-.014,Z2,LAM);box('ламінат',1.68,4.54,.97,1.47,Z2-.014,Z2,LAM);box('ламінат',1.68,2.66,0,.97,Z2-.014,Z2,LAM)
+box('ламінат',0,2.86,2.11,6.87,Z2-.014,Z2,LAM);box('ламінат',2.86,W,2.11,7.49,Z2-.014,Z2,LAM);box('плитка с/в',0,1.55,0,2.11,Z2-.014,Z2,TILEB)
 use('Мансарда');NAME[:]=['Підлога']
-box('паркет',0,2.66,0,.97,Z3-.014,Z3,PLANK);box('паркет',0,4.54,.97,1.47,Z3-.014,Z3,PLANK);box('паркет',0,W,1.47,7.53,Z3-.014,Z3,PLANK)
+box('ламінат',0,2.66,0,.97,Z3-.014,Z3,LAM);box('ламінат',0,4.54,.97,1.47,Z3-.014,Z3,LAM);box('ламінат',0,W,1.47,7.53,Z3-.014,Z3,LAM)
 # edge trims of stair openings
 for k,z in(('2 поверх',Z2),('Мансарда',Z3)):
     use(k);NAME[:]=['Торець перекриття'];box('облицювання',2.655,4.54,.965,.985,z-.25,z,WALL);box('облицювання',4.53,4.55,.97,1.47,z-.25,z,WALL);box('облицювання',4.54,W,1.465,1.485,z-.25,z-.18,WALL)
@@ -171,7 +181,11 @@ def stair(z,r,name,solid):
     NAME[:]=[name]
     piv=(2.66,.97);x0=1.69
     def tread(pts,zt,th=.30):
-        poly('бетон',pts,zt-th,zt-.03,WALL);poly('дубовий проступ',pts,zt-.03,zt,OAKH)
+        poly('бетон',pts,zt-th,zt-.03,WALL);poly('проступ, ламінат',pts,zt-.03,zt,LST)
+    def riser(P,zt,a0):
+        # ламінат на вертикальній грані забіжної сходинки (ребро від осі повороту до стіни)
+        (x0,d0),(x1,d1)=P[0],P[1];t=math.radians(a0);nx,nd=.009*math.sin(t)*-1,-.009*math.cos(t)
+        poly('підсходинок, ламінат',[(x0,d0),(x1,d1),(x1+nx,d1+nd),(x0+nx,d0+nd)],zt-r,zt-.029,LST2)
     def sector(px,pd,a0,a1,rect):
         # ray from pivot clipped to rect edges; angles in deg, plan (x right, d up = -): use dir (cos, -sin) => toward back wall
         def hit(a):
@@ -186,15 +200,15 @@ def stair(z,r,name,solid):
             an=math.degrees(math.atan2(pd-d,x-px))
             if min(a0,a1)+.01<an<max(a0,a1)-.01:P.append((x,d))
         P.append(hit(a1)[0]);return P
-    for i in range(3):tread(sector(2.66,.97,180-30*i,150-30*i,(1.69,2.66,0)),z+r*(i+1),.30 if not solid else r*(i+1))
+    for i in range(3):P=sector(2.66,.97,180-30*i,150-30*i,(1.69,2.66,0));tread(P,z+r*(i+1),.30 if not solid else r*(i+1));riser(P,z+r*(i+1),180-30*i)
     g=(4.54-2.66)/8
     for i in range(8):
         a=2.66+g*i;zt=z+r*(4+i)
-        box('дубовий проступ',a-.015,a+g,0,.975,zt-.03,zt,OAKH,.003);box('підсходинок',a,a+.02,0,.97,zt-r,zt-.03,WALL)
+        box('проступ, ламінат з профілем Incizo',a-.024,a+g-.001,0,.975,zt-.03,zt,LST,.006,4);box('підсходинок, ламінат',a-.009,a+.002,0,.972,zt-r,zt-.029,LST2)
         poly('бетон',[(a,zt-.03),(a+g,zt-.03),(a+g,zt-.03-.22+.0),(a,zt-.03-.22-r)],.0,.97,WALL,'xz')
-    for i in range(3):tread(sector(4.54,.97,90-30*i,60-30*i,(4.54,W,0)),z+r*(12+i),.27)
+    for i in range(3):P=sector(4.54,.97,90-30*i,60-30*i,(4.54,W,0));tread(P,z+r*(12+i),.27);riser(P,z+r*(12+i),90-30*i)
     for i in range(2):
-        d=.97+.25*i;zt=z+r*(15+i);box('дубовий проступ',4.54,W,d-.015,d+.25,zt-.03,zt,OAKH,.003);box('бетон',4.54,W,d,d+.25,zt-.20,zt-.03,WALL)
+        d=.97+.25*i;zt=z+r*(15+i);box('проступ, ламінат з профілем Incizo',4.54,W,d-.024,d+.249,zt-.03,zt,LST2,.006,4);box('підсходинок, ламінат',4.54,W,d-.009,d+.002,zt-r,zt-.03,LST2);box('бетон',4.54,W,d,d+.25,zt-.20,zt-.03,WALL)
 R=3.05/17
 def rail(name,seg,h=.95,step=.10):
     """seg: list of ((x,d,z),(x,d,z)) handrail base lines (nosing level)"""
@@ -205,25 +219,55 @@ def rail(name,seg,h=.95,step=.10):
         tube('нижня тятива',[(a[0],a[1],a[2]+.09),(b[0],b[1],b[2]+.09)],.009,BLACK,smooth=False)
         for i in range(n+1):
             t=i/n;p=[a[j]+(b[j]-a[j])*t for j in range(3)];cyl('стійка Ø12',p[0],p[1],p[2]-(.0 if i in(0,n) else -.09),p[2]+h-.01,.006,BLACK,seg=12)
-use('1 поверх');stair(0,R,'Сходи 1→2 (наявний бетон + дуб)',True)
+def slats(name,p,q,zlo,zhi,pitch=.09,w=.025,dep=.04):
+    """вертикальні рейки від підлоги (сходинки) до стелі; zlo(t) низ, zhi верх"""
+    NAME[:]=[name];ax=0 if abs(q[0]-p[0])>abs(q[1]-p[1]) else 1;L=abs(q[ax]-p[ax]);n=max(1,round((L-w)/pitch));s=1 if q[ax]>p[ax] else -1
+    for i in range(n+1):
+        c=p[ax]+s*(w/2+(L-w)*i/n);t=abs(c-p[ax])/L;z0=zlo(c)
+        if zhi-z0<.03:continue
+        a=(c-w/2,c+w/2,p[1]-dep/2,p[1]+dep/2) if ax==0 else (p[0]-dep/2,p[0]+dep/2,c-w/2,c+w/2)
+        box('рейка 40x25',*a,z0,zhi,SLATW,.002,1)
+def hand(name,pts,h=.90):
+    NAME[:]=[name];P=[(x,d,z+h) for x,d,z in pts];tube('поручень пристінний Ø40',P,.02,SLATW,smooth=False)
+    for a,b in zip(P,P[1:]):
+        L=math.dist(a,b)
+        for t in ((.12,.5,.88) if L>1.2 else (.5,) if L>.4 else ()):
+            x,d,z=[a[j]+(b[j]-a[j])*t for j in range(3)];side=x>W-.12
+            tube('кронштейн',[(x,d,z-.015),(x,d,z-.05),(W-.002 if side else x,d if side else .002,z-.05)],.006,BLACK)
+def nose(c):return R*(4+math.floor((c-2.66)/((4.54-2.66)/8)+1e-6))
+def handline(z):return [(2.60,.06,z+R*3.5),(4.54,.06,z+R*11.7),(5.30,.06,z+R*12.9),(W-.06,.30,z+R*13.4),(W-.06,.97,z+R*14.9),(W-.06,1.40,z+R*16.6)]
+use('1 поверх');stair(0,R,'Сходи 1→2 (наявний бетон + ламінат)',True)
 NAME[:]=['Стінка під сходами']
 g=(4.54-2.66)/8
 poly('п',[(2.66,0),(4.62,0),(4.62,R*12-.25),(4.54,R*12-.25),(2.66,R*4-.25-R)],.87,.96,WALL,'xz')
 box('п',4.62,W,.87,.96,1.85,Z2-.25-.0,WALL);box('п',5.30,W,.87,.96,0,1.85,WALL)
 for q in((4.62,4.64),(5.28,5.30)):box('рама отвору',*q,.87,.96,0,1.85,BLACK)
 box('рама отвору',4.62,5.30,.87,.96,1.83,1.85,BLACK)
-rail('Огорожа сходів 1→2, h=0,95, крок 100 мм',[((2.66,.94,R*3.6),(4.52,.94,R*11.6))])
-use('2 поверх');stair(Z2,R,'Сходи 2→мансарда (наявний бетон + дуб)',True)
-rail('Огорожа 2 пов., h=1,0, крок 100 мм',[((2.70,1.0,Z2),(4.50,1.0,Z2)),((4.50,1.0,Z2),(4.50,1.47,Z2))],1.0)
-rail('Огорожа сходів 2→3',[((2.66,.94,Z2+R*3.6),(4.52,.94,Z2+R*11.6))])
+slats('Огорожа сходів 1→2, рейки до стелі, просвіт 65 мм',(2.66,.94),(4.54,.94),nose,Z2-.02);hand('Поручень пристінний 1→2',handline(0))
+use('2 поверх');stair(Z2,R,'Сходи 2→мансарда (наявний бетон + ламінат)',True)
+slats('Огорожа 2 пов., рейки до стелі, просвіт 65 мм',(2.66,1.005),(4.52,1.005),lambda c:Z2,Z3-.25);slats('Огорожа 2 пов., рейки до стелі, просвіт 65 мм',(4.50,1.08),(4.50,1.47),lambda c:Z2,Z3-.25);hand('Поручень пристінний 2→3',handline(Z2))
 use('Мансарда')
-rail('Огорожа мансарди, h=1,0, крок 100 мм',[((2.60,1.0,Z3),(4.50,1.0,Z3)),((4.50,1.0,Z3),(4.50,1.47,Z3)),((2.60,.02,Z3),(2.60,1.0,Z3))],1.0)
+slats('Огорожа мансарди, рейки до стелі, просвіт 65 мм',(2.62,1.005),(4.52,1.005),lambda c:Z3,8.70);slats('Огорожа мансарди, рейки до стелі, просвіт 65 мм',(4.50,1.08),(4.50,1.47),lambda c:Z3,8.70);slats('Огорожа мансарди, рейки до стелі, просвіт 65 мм',(2.62,.03),(2.62,.96),lambda c:Z3,8.70)
 use('Підвал');NAME[:]=['Сходи в підвал (наявні)'];rb=2.25/11;gb=(4.54-2.42)/9
 box('площадка',4.54,W,0,.87,-rb-.2,-rb,CONC)
 for i in range(9):
     a=4.54-gb*(i+1);zt=-rb*(i+2);poly('бетон',[(a,zt),(a+gb,zt),(a+gb,zt-.2+.0),(a,zt-.2-rb)] if zt-.2-rb>ZB else [(a,zt),(a+gb,zt),(a+gb,max(ZB,zt-.2)),(a,ZB)],0,.87,CONC,'xz')
-    box('протиковзка накладка',a+.0,a+.05,0,.87,zt,zt+.004,BLACK)
-rail('Огорожа сходів у підвал',[((2.42,.90,ZB+rb*.6),(4.54,.90,-rb*1.4))])
+    box('проступ, ламінат',a-.012,a+gb,0,.87,zt,zt+.012,LST,.004);box('протиковзка смуга',a+.01,a+.05,.03,.84,zt+.012,zt+.0135,BLACK)
+slats('Огорожа сходів у підвал, рейки до стелі',(2.46,.892),(4.53,.892),lambda c:ZB+rb*(1+math.floor((c-2.42)/gb+1e-6))-.10,-.25);NAME[:]=['Поручень пристінний у підвал'];tube('поручень пристінний Ø40',[(2.46,.06,ZB+rb*.8+.9),(4.50,.06,-rb*1.5+.9)],.02,SLATW)
+# ---------- акцентна стіна сходів 2→3: сланець
+def stonewall(n,x0,x1,z0,z1):
+    """рельєф з карти висот, крок 12 мм, до 6 мм"""
+    import numpy as np
+    from PIL import Image
+    H=np.asarray(Image.open(T+'slate_h.png').convert('L')).astype(float)/255;N=H.shape[0]
+    a=int((x1-x0)/.012);b=int((z1-z0)/.012);X=np.linspace(x0,x1,a+1);Z=np.linspace(z0,z1,b+1)
+    bm=bmesh.new();g=[[bm.verts.new((x,-(.003+.0045*H[N-1-int(z/2.44*N)%N,int(x/2.44*N)%N]),z)) for x in X] for z in Z]
+    for j in range(b):
+        for i in range(a):bm.faces.new((g[j][i],g[j][i+1],g[j+1][i+1],g[j+1][i]))
+    NAME[:]=['Акцентна стіна сходів'];from lib import _obj as O_
+    o=O_(bm,n,SLATE,True);uv=o.data.uv_layers[0].data
+    for l in o.data.loops:c=o.data.vertices[l.vertex_index].co;uv[l.index].uv=(c.x/2.44,c.z/2.44)
+use('2 поверх');stonewall('сланець 2 пов.',1.68,W,Z2,Z3-.0);use('Мансарда');stonewall('сланець 3 пов.',2.55,W,Z3,8.70)
 # ---------- exterior
 use('Фасад і ділянка');ZG=-1.45
 NAME[:]=['Ґанок'];box('плита ґанку',-.0,2.72,7.27,8.47,-.18,-.0,CONC,.01)

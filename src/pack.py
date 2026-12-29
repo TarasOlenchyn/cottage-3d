@@ -12,6 +12,12 @@ for i in bpy.data.images:
     print(i.name,i.size[:],i.packed_file.size if i.packed_file else 0)
 for i in bpy.data.images:
     if i.packed_file:i.filepath='//'+os.path.basename(i.filepath.replace('\\','/')) if i.filepath else ''
+for o in bpy.data.objects:
+    if o.type=='MESH' and o.data.name.startswith('сланець'):
+        m=o.modifiers.new('d','DECIMATE');m.ratio=.12
+        me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));o.modifiers.clear();old=o.data;nm=old.name;o.data=me;bpy.data.meshes.remove(old);me.name=nm
+for i in bpy.data.images:
+    if 'vase' in i.name and i.size[0]>512:i.scale(512,512);i.pack()
 S=bpy.context.scene;src=open('/home/user/w/render.py').read();ns={}
 s=src[src.index('Z2,Z3,ZB'):src.index("sc.render.engine")]
 exec(s,ns);from mathutils import Vector

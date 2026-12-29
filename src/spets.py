@@ -4,15 +4,15 @@ from urllib.parse import urlparse
 from spec import R
 FX={'EUR':1,'UAH':48.02,'USD':1.0677,'GBP':.83538,'PLN':4.4430}  # НБУ 29.12.2026; ЄЦБ 28.12.2026
 SY={'EUR':'€','UAH':'грн','GBP':'£','USD':'$','PLN':'zł'}
-KU,VI,PE,S1,S2,KO,SP,DI,VP,GA,ZA,MA,PR,ZO='Кухня|Вітальня і їдальня|Передпокій|Санвузол з ванною|Санвузол з душем|Коридори|Спальня|Дитяча|Кімната відпочинку|Гардероб|Тренажерний зал|Майстерня|Пральня|Зовні'.split('|')
+KU,VI,PE,S1,S2,KO,SP,DI,VP,GA,ZA,MA,PR,ZO='Кухня|Вітальня і їдальня|Передпокій|Санвузол з ванною|Санвузол з душем|Коридори й сходи|Спальня|Дитяча|Кімната відпочинку|Гардероб|Тренажерний зал|Майстерня|Пральня|Зовні'.split('|')
 ROOMS=[KU,VI,PE,S1,S2,KO,SP,DI,VP,GA,ZA,MA,PR,ZO];ALL='Увесь дім'
-SEC={'Кухня і техніка':[KU],'Прихований вхід у підвал':[KU],'Вітальня і їдальня':[VI],'Санвузли':[S1,S2],'Мансарда':[VP],'Підвал: зал, пральня, майстерня':[ZA]}
+SEC={'Кухня і техніка':[KU],'Вхід у підвал як у шафу':[KU],'Вітальня і їдальня':[VI],'Санвузли':[S1,S2],'Мансарда':[VP],'Підвал: зал, пральня, майстерня':[ZA]}
 W={'Журнальний столик':[VI,VP],'Тумба під телевізор':[VI,VP],'Телевізор 65"':[VI,VP],'Килим великий':[VI,VP],'Шафи':[PE,SP,DI,GA],'Дзеркало':[PE,SP],'Лава для взуття':[PE],'Полиця':[PE,DI],
 'Ліжко батьків':[SP],'Тумби біля ліжка':[SP],'Двоярусне ліжко':[DI],'Письмовий стіл':[DI,VP],'Робоче крісло':[DI,VP],'Скринька для іграшок':[DI],
-'Ванна':[S1],'Душова система для ванни':[S1],'Душова система для душу':[S2],'Скляна стінка душу':[S2],'Лінійний злив':[S2],
+'Накладний умивальник':[S1],'Високий змішувач':[S1],'Тумба під умивальник':[S1],'Умивальник 2 поверху':[S2],'Ванна':[S1],'Душова система для ванни':[S1],'Душова система для душу':[S2],'Скляна стінка душу':[S2],'Лінійний злив':[S2],
 'Світильник над столом':[VI],'Стельовий світильник':[VI,PE,SP,DI,VP,GA],'Стельовий, санвузли й коридори':[S1,S2,KO],'Спот на шині':[KU,VP],'Шина':[KU,VP],'Світлодіодна стрічка':[KU,PE,VP],'Настінний світильник для читання':[SP,DI],'Настінний світильник острова':[KU],'Світло вгору-вниз':[ZO,KO],'Світильник підвалу':[ZA,MA,PR],'Розетки й вимикачі':[ALL],
 'Пральна і сушильна машини':[PR],'Верстак':[MA],'Пом’якшувач води':[PR],
-'Паркетна дошка':[ALL],'Керамограніт':[S1,S2,PE],'Міжкімнатні двері':[ALL],'Дверні ручки':[ALL],'Віконна ручка із замком':[SP,DI,VP],'Водостік':[ZO],'Радіатор':[ZA]}
+'Плитка 1 поверху':[KU,VI,PE,S1],'Ламінат':[SP,DI,VP,GA,KO],'Профіль на край сходинки':[KO],'Рейкова огорожа сходів':[KO,KU,VI,ZA],'Поручень на стіні':[KO,VI,ZA],'Акцентна стіна сходів':[KO],'Керамограніт':[S2,PR,ZO],'Міжкімнатні двері':[ALL],'Дверні ручки':[ALL],'Віконна ручка із замком':[SP,DI,VP],'Водостік':[ZO],'Радіатор':[ZA]}
 X=lambda s:html.escape(str(s),quote=True)
 def num(v,d=2):
     s=f'{v:,.{d}f}'.replace(',','\u202f').replace('.',',');return s[:-3] if s.endswith(',00') else s
@@ -29,11 +29,11 @@ for g in gs:
             eu=p/FX[c];big=f'{num(eu)} €' if c=='EUR' else f'≈ {num(eu,0)} €'
             un=' за м²' if e=='м²' else ' за м' if e=='м' else ' за шт' if q and q>1 else ''
             pr=f'<b>{big}{un}</b>'
-            if q and q>1:pr+=f'<small>{q} {X(e)}: {"" if c=="EUR" else "≈ "}{num(eu*q,2 if c=="EUR" else 0)} €</small>'
+            if q and q>1:pr+=f'<small>{str(q).replace('.',',')} {X(e)}: {"" if c=="EUR" else "≈ "}{num(eu*q,2 if c=="EUR" else 0)} €</small>'
             if c!='EUR':pr+=f'<small>у магазині {num(p)} {SY[c]}</small>'
         else:
-            pr=f'<i>{"ціну не перевірено" if "замовлення" not in m and "не вибрано" not in m else "ціна після прорахунку" if "замовлення" in m else "ще не вибрано"}</i>'
-            if q and q>1:pr+=f'<small>{q} {X(e)}</small>'
+            pr=f'<i>{"уточнити марку" if "уточнити" in m else "ціну не перевірено" if "замовлення" not in m and "не вибрано" not in m else "ціна після прорахунку" if "замовлення" in m else "ще не вибрано"}</i>'
+            if q and q>1:pr+=f'<small>{str(q).replace('.',',')} {X(e)}</small>'
         dom=urlparse(u).netloc.removeprefix('www.') if u else ''
         lk=f'<a href="{X(u)}" target="_blank" rel="noopener">{"Опис товару" if "pdf" in u or dom in("teletype.in","cdn.shopify.com") else "Відкрити товар"} <span>{X(dom)}</span></a>' if u else ''
         o.append(f'<li data-w="{X("|".join(w))}"><div class="m"><h3>{X(n)}</h3><p class="k">{X(m)}</p><p class="s">{X(d)+(" см" if re.fullmatch(r"[Ø0-9×,]+",d) else "") if d else ""}</p>{f"<p class=t>{X(t)}</p>" if t else ""}<p class="w">{X(", ".join(w))}</p></div><div class="p">{pr}{lk}</div></li>')
@@ -70,7 +70,7 @@ h3{{font-size:19px;line-height:1.3;margin:0}}li p{{margin:3px 0 0}}.k{{font-weig
 @media(min-width:701px){{#ch{{flex-wrap:wrap}}html{{scroll-padding-top:190px}}}}
 @media(max-width:700px){{li{{grid-template-columns:1fr}}.p{{text-align:left}}.p a{{margin-top:4px}}}}
 </style></head><body>
-<header><div class="w1"><a href="./">До сторінки котеджу</a><h1>Специфікація котеджу</h1><p>{len(R)} позиції: меблі, техніка, світильники, двері та матеріали. Ціни з інтернет-магазинів на 29.12.2026, без доставки й монтажу. Де стоїть «ціну не перевірено», дивись її за посиланням.</p><a class="b" href="spetsyfikatsiia.xlsx" download>Завантажити таблицю Excel</a></div></header>
+<header><div class="w1"><a href="./">До сторінки котеджу</a><h1>Специфікація котеджу</h1><p>Позицій у списку: {len(R)}. Тут меблі, техніка, світильники, двері та матеріали. Ціни з інтернет-магазинів на 29.12.2026, без доставки й монтажу. Де стоїть «ціну не перевірено», дивись її за посиланням.</p><a class="b" href="spetsyfikatsiia.xlsx" download>Завантажити таблицю Excel</a></div></header>
 <div id="bar"><div class="w1"><input id="q" type="search" placeholder="Пошук: Bosch, лампа, IKEA" aria-label="Пошук у специфікації"><div id="ch" role="group" aria-label="Кімната"><button data-r="" aria-pressed="true">Усі кімнати</button>{"".join(f'<button data-r="{X(r)}" aria-pressed="false">{X(r)}</button>' for r in ROOMS)}</div></div></div>
 <main class="w1"><p id="n" aria-live="polite"></p>
 {"".join(o)}

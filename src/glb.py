@@ -50,6 +50,10 @@ for (k,n),obs in G.items():
     bm=bmesh.new();mats=[]
     for o in obs:
         me=bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        if n.startswith('Акцентна стіна сходів'):   # рельєф 12 мм замінюємо одним листом
+            X=[v.co[:] for v in me.vertices];x0,x1=min(q[0] for q in X),max(q[0] for q in X);z0,z1=min(q[2] for q in X),max(q[2] for q in X);mt=me.materials[0]
+            me=bpy.data.meshes.new('лист');me.from_pydata([(x0,-.006,z0),(x1,-.006,z0),(x1,-.006,z1),(x0,-.006,z1)],[],[(0,1,2,3)]);me.materials.append(mt);u=me.uv_layers.new(name='UVMap')
+            for l in me.loops:c=me.vertices[l.vertex_index].co;u.data[l.index].uv=(c.x/2.44,c.z/2.44)
         if not me.polygons:continue
         me.transform(o.matrix_world)
         if o.matrix_world.determinant()<0:me.flip_normals()
