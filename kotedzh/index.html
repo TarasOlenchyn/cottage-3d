@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Котедж 3D</title>
+<meta name="claude:search" content="Ескізний проєкт котеджу: рендери кімнат, інтерактивна 3D-модель за поверхами, креслення з розмірами, специфікація меблів, техніки й світильників, список ідей на погодження. Темний дуб, світлий камінь, приглушені кольори.">
+<meta name="description" content="Ескізний проєкт котеджу: рендери, 3D-модель, креслення, специфікація">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#ece8e0;--ink:#23201d;--dim:#675f56;--oak:#2f2822;--line:#cbc3b7;--acc:#9c4f2b;--card:#f6f3ed}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:17px/1.6 "Golos Text",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0;max-width:66ch}a{color:var(--acc)}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+section{padding:clamp(48px,7vw,96px) 0}
+.head{display:grid;gap:14px;margin-bottom:32px}.head p{color:var(--dim)}
+header{background:var(--oak);color:#f3eee6}
+header img{display:block;width:100%;height:min(66vh,760px);object-fit:cover}
+header .w{display:grid;grid-template-columns:3fr 2fr;gap:24px 48px;padding-block:36px 44px;align-items:end}
+header p{color:#d4c9bb}
+nav{position:sticky;top:0;z-index:5;background:var(--oak);border-top:1px solid #51473d}
+nav .w{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:#f3eee6;text-decoration:none;padding:13px 14px;font-weight:500;font-size:16px}
+nav a:hover{background:#463b32}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:4px}
+button{cursor:pointer}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--oak);color:#fff;border-color:var(--oak)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px;margin-bottom:52px}
+.g figure{margin:0;grid-column:span 3}.g figure.t{grid-column:span 2}
+.g button{padding:0;border:0;display:block;width:100%;background:none;border-radius:0}
+.g img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#d6cfc4}.g .t img{aspect-ratio:4/5}
+figcaption{padding-top:10px;font-size:16px;color:var(--dim)}figcaption b{display:block;color:var(--ink);font-weight:700}
+.dark{background:var(--oak);color:#f3eee6}.dark .head p{color:#d4c9bb}
+.dark button{background:#463b32;color:#f3eee6;border-color:#665a4e}.dark button[aria-pressed=true]{background:#f3eee6;color:var(--oak)}
+#v{position:relative;height:min(74vh,720px);background:#d9d5cc;touch-action:none}#v canvas{display:block}
+#vs{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--ink);padding:20px;font-weight:500}#vs:empty{display:none}
+#pick{min-height:56px;padding:14px 0 0;font-size:18px;font-weight:500}
+.d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.d a{color:inherit;text-decoration:none}.d img{display:block;width:100%;background:#fff;border:1px solid var(--line)}.d span{display:block;padding-top:8px;font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:16px}th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:12px 14px 12px 0;vertical-align:top}td.n{white-space:nowrap;text-align:right}th.n{text-align:right}td small{display:block;color:var(--dim);font-size:14px;line-height:1.45}
+ol.i{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}ol.i li{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:36px 1fr;gap:4px}ol.i b{font-weight:700}ol.i i{font-style:normal;color:var(--acc);font-weight:700;font-size:20px}ol.i small{color:var(--dim);font-size:15px;display:block}
+dialog{border:0;padding:0;background:#171411;color:#fff;max-width:none;max-height:none;width:100vw;height:100dvh}dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}dialog img{width:100%;height:100%;object-fit:contain}dialog div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px}dialog div span{flex:1 1 260px}
+footer{padding:36px 0 60px;color:var(--dim);font-size:15px}
+@media(max-width:760px){header .w{grid-template-columns:1fr}.g figure{grid-column:span 6}.g figure.t{grid-column:span 3}.d{grid-template-columns:1fr 1fr}ol.i{grid-template-columns:1fr}header img{height:48vh}
+.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0;text-align:left!important}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><img src="img/HERO.jpg" alt="Вигляд від вікна на кухню з темного дуба, острів і обідній стіл" width="1440" height="900"><div class="w"><h1>Котедж на чотирьох рівнях</h1><p>Ескізний проєкт: темний дуб, світлий камінь, приглушені кольори. Меблі, техніка й світильники показано за розмірами реальних моделей, які можна купити.</p></div></header>
+<nav aria-label="Розділи"><div class="w"><a href="../">Усі проєкти</a><a href="#rendery">Рендери</a><a href="#model">3D-модель</a><a href="#kreslennia">Креслення</a><a href="#spec">Специфікація</a><a href="#idei">Ідеї</a><a href="#tochnist">Точність</a></div></nav>
+<main>
+<section id="rendery"><div class="w"><div class="head"><h2>Рендери</h2><p>Натисни на зображення, щоб відкрити його на весь екран. Стрілки на клавіатурі гортають далі.</p></div><div id="gal"></div></div></section>
+<section id="model" class="dark"><div class="w"><div class="head"><h2>Походи будинком у 3D</h2><p>Обертай пальцем або мишкою, наближай коліщатком. Натисни на предмет, і під моделлю з’явиться його назва та модель.</p></div>
+<div class="row" id="fl"></div><div class="row" id="ins"></div><div id="v"><div id="vs"><button id="go">Завантажити 3D-модель (4 МБ)</button></div></div><div id="pick" aria-live="polite"></div></div></section>
+<section id="kreslennia"><div class="w"><div class="head"><h2>Креслення з розмірами</h2><p>Кожен розмір має колір джерела: чорний з плану, синій знято за фото, помаранчевий є проєктним рішенням, зелений дав виробник. Поруч пояснено, що зроблено й чому. <a href="kreslennia.pdf">Відкрити всі 13 аркушів у PDF</a>, формат А3.</p></div><div class="d" id="dr"></div></div></section>
+<section id="spec" style="background:var(--card)"><div class="w"><div class="head"><h2>Специфікація</h2><p>Ціни взято з інтернет-магазинів 29.12.2026, без доставки й монтажу. Де ціни немає, її не вдалося перевірити: дивись за посиланням. <a href="spetsyfikatsiia.xlsx">Завантажити таблицю Excel</a></p></div>
+<div class="row"><input id="q" type="search" placeholder="Пошук: Bosch, лампа, IKEA" aria-label="Пошук у специфікації"><select id="s" aria-label="Розділ"></select></div>
+<table class="stack"><thead><tr><th>Що</th><th>Модель</th><th>Габарит, см</th><th class="n">К-сть</th><th class="n">Ціна за од.</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section id="idei"><div class="w"><div class="head"><h2>Ідеї на погодження</h2><p>Це пропозиції, а не остаточні рішення. Кожну можна прийняти або відхилити окремо.</p></div><ol class="i" id="id"></ol></div></section>
+<section id="tochnist" class="dark"><div class="w"><div class="head"><h2>Наскільки цьому можна вірити</h2></div><div style="display:grid;gap:16px"><p>Розміри приміщень узято з плану, а те, чого там немає, знято з фотографій із похибкою близько 10 см. Цього досить для ескізу й бюджету. Замовляти меблі, скло й двері варто лише після обміру на місці.</p><p>Газовий котел стоїть у кухні-вітальні. Його модель, приплив повітря, датчик газу й вимоги до дверей має перевірити газова служба до початку ремонту.</p><p>Предмети змодельовано за габаритами виробників, а не з їхніх 3D-файлів, тому дрібні деталі можуть відрізнятися. Рослини, посуд і книги показано для вигляду.</p></div></div></section>
+</main><footer><div class="w">Ескізний проєкт, грудень 2026. Текстури й частина декору мають вільну ліцензію CC0.</div></footer>
+<dialog id="dl"><img alt=""><div><span></span><button data-g="-1">Назад</button><button data-g="1">Далі</button><button data-g="0">Закрити</button></div></dialog>
+<script src="data.js"></script><script>
+{const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),D=window.COTTAGE;
+const flat=D.gallery.flatMap(g=>g.items);let cur=0;
+$('gal').innerHTML=D.gallery.map(g=>`<h3 style="font-size:26px;margin-bottom:16px">${E(g.t)}</h3><div class="g">${g.items.map(i=>`<figure class="${i.t?'t':''}"><button data-i="${flat.indexOf(i)}"><img loading="lazy" src="img/${i.f}.jpg" alt="${E(i.n)}"></button><figcaption><b>${E(i.n)}</b>${E(i.c)}</figcaption></figure>`).join('')}</div>`).join('');
+const show=i=>{cur=(i+flat.length)%flat.length;const x=flat[cur];$('dl').querySelector('img').src='img/'+x.f+'.jpg';$('dl').querySelector('img').alt=x.n;$('dl').querySelector('span').textContent=x.n+'. '+x.c;if(!$('dl').open)$('dl').showModal()};
+$('gal').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('dl').onclick=e=>{const g=e.target.dataset.g;if(g==='0')$('dl').close();else if(g)show(cur+ +g)};
+$('dl').onkeydown=e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)};
+$('dr').innerHTML=D.sheets.map((t,i)=>{const n=String(i+1).padStart(2,'0');return `<a href="img/arkush-${n}.jpg"><img loading="lazy" src="img/arkush-${n}-s.jpg" alt="Аркуш ${i+1}: ${E(t)}"><span>${i+1}. ${E(t)}</span></a>`}).join('');
+const gs=[...new Set(D.spec.map(r=>r[0]))];$('s').innerHTML='<option value="">Усі розділи</option>'+gs.map(g=>`<option>${E(g)}</option>`).join('');
+const cur2={EUR:'€',UAH:'грн',GBP:'£',USD:'$',PLN:'zł'},tab=()=>{const q=$('q').value.toLowerCase(),s=$('s').value;const R=D.spec.filter(r=>(!s||r[0]===s)&&r.join(' ').toLowerCase().includes(q));
+$('tb').innerHTML=R.map(r=>`<tr><td><b>${E(r[1])}</b><small>${E(r[0])}</small></td><td>${r[8]?`<a href="${E(r[8])}" rel="noopener">${E(r[2])}</a>`:E(r[2])}${r[9]?`<small>${E(r[9])}</small>`:''}</td><td>${E(r[3])}</td><td class="n">${r[4]?E(r[4]+' '+r[5]):''}</td><td class="n">${r[6]?E(r[6].toLocaleString('uk-UA',{minimumFractionDigits:2})+' '+cur2[r[7]]):''}</td></tr>`).join('')||'<tr><td colspan="5">Нічого не знайдено. Спробуй інше слово або обери «Усі розділи».</td></tr>'};
+$('q').oninput=$('s').onchange=tab;tab();
+$('id').innerHTML=D.ideas.map((x,i)=>`<li><i>${i+1}</i><div><b>${E(x[0])}</b><small>${E(x[1])} ${E(x[2][0].toUpperCase()+x[2].slice(1))}. ${x[3]?'Уже показано в моделі.':'У моделі ще немає.'}</small></div></li>`).join('');
+let V=null;const FL=[['ALL','Увесь дім'],['F0','Підвал'],['F1','1 поверх'],['F2','2 поверх'],['F3','3 поверх']],IN=[['kitchen','Кухня'],['living','Вітальня'],['bath1','Санвузол 1'],['kids','Дитяча'],['master','Спальня'],['bath2','Санвузол 2'],['lounge','Відпочинок'],['gym','Зал'],['shop','Майстерня'],['laundry','Пральня']];
+$('fl').innerHTML=FL.map(x=>`<button data-f="${x[0]}" aria-pressed="${x[0]==='F1'}">${x[1]}</button>`).join('')+'<button id="dv" aria-pressed="false">Відчинити вхід у підвал</button>';$('ins').innerHTML='<span style="align-self:center;padding-right:6px">Зсередини:</span>'+IN.map(x=>`<button data-r="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('');
+const js=u=>new Promise((a,b)=>{const s=document.createElement('script');s.src=u;s.onload=a;s.onerror=b;document.body.append(s)});
+const load=async()=>{if(V)return V;$('vs').textContent='Завантажую модель…';try{await js('model.js');await js('viewer.js');V=window.startViewer($('v'),t=>$('vs').textContent=t,n=>$('pick').textContent=n)}catch(e){$('vs').textContent='Модель не завантажилась. Онови сторінку й спробуй ще раз.'}return V};
+const press=b=>{for(const x of document.querySelectorAll('#fl [data-f],#ins button'))x.setAttribute('aria-pressed',x===b)};
+$('go').onclick=load;
+const wait=async f=>{const v=await load();if(!v)return;const t=()=>window.viewerReady?f(v):setTimeout(t,60);t()};
+$('fl').onclick=e=>{const b=e.target;if(b.dataset.f)wait(v=>{v.floor(b.dataset.f);press(b)});if(b.id==='dv')wait(v=>{const o=v.door();b.setAttribute('aria-pressed',o);b.textContent=o?'Зачинити вхід у підвал':'Відчинити вхід у підвал'})};
+$('ins').onclick=e=>{const b=e.target;if(b.dataset.r)wait(v=>{v.inside(b.dataset.r);press(b)})};
+}</script></body></html>
