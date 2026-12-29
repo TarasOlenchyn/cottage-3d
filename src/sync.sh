@@ -10,7 +10,7 @@ Image.open('fin/03_living_to_kitchen.png').convert('RGB').save('/home/user/cotta
 P
 cp -r site/. $R/kotedzh/
 cp pub/cottage.blend $R/blender/cottage.blend
-cp lib.py arch.py furn.py gym.py rozst.py rooms.py build.py render.py ext.py dw.py glb.py pack.py post.py spec.py xl.py sync.sh $R/src/
+cp lib.py arch.py furn.py gym.py rozst.py rooms.py build.py render.py ext.py dw.py glb.py pack.py post.py spec.py spets.py single.py xl.py sync.sh $R/src/
 cp src/viewer.js $R/src/viewer.js; cp src/index.html $R/src/kotedzh.html; cp hub/index.html $R/src/hub.html
 touch $R/.nojekyll
 mkdir -p $R/src/assets/tex $R/src/assets/g; cp tex/{plank,walnut,tile_beige,conc,tile_grey,herr,oak,stonetop}.png $R/src/assets/tex/; cp dl/hdri/park.exr $R/src/assets/

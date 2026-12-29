@@ -1,6 +1,7 @@
 import os,json,subprocess,glob,sys
 from PIL import Image
 from spec import R,IDEAS
+from spets import SECS
 I='site/img';os.makedirs(I,exist_ok=True);os.makedirs('web',exist_ok=True)
 def J(src,dst,w=None,q=88):
     im=Image.open(src).convert('RGB')
@@ -64,5 +65,5 @@ for f in glob.glob('/tmp/pg-*'):os.remove(f)
 subprocess.run('pdftoppm -r 150 -png pub/kreslennia.pdf /tmp/pg',shell=True,check=True)
 for i,f in enumerate(sorted(glob.glob('/tmp/pg-*.png')),1):J(f,f'{I}/arkush-{i:02d}.jpg',None,82);J(f,f'{I}/arkush-{i:02d}-s.jpg',700,80)
 subprocess.run('cp pub/kreslennia.pdf pub/spetsyfikatsiia.xlsx site/; cp src/index.html site/index.html; rm -f site/data.json',shell=True)
-open('site/data.js','w').write('window.COTTAGE='+json.dumps(dict(gallery=g,sheets=SH,spec=R,ideas=IDEAS),ensure_ascii=False,indent=0)+';')
+open('site/data.js','w').write('window.COTTAGE='+json.dumps(dict(gallery=g,sheets=SH,spec=SECS,ideas=IDEAS),ensure_ascii=False,indent=0)+';')
 print(sum(len(x['items']) for x in g),'renders');subprocess.run('du -sh site',shell=True)

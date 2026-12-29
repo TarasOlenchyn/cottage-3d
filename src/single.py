@@ -12,6 +12,11 @@ r('href="../"','href="https://tarasolenchyn.github.io/cottage-3d/"');r('href="kr
 s=s.replace('href="cottage.glb"','href="Котедж.glb"')
 r('<script src="data.js"></script>','<script>'+open('site/data.js').read().replace('</','<\\/')+'\nconst B_='+json.dumps(I)+',C_={};const U=n=>C_[n]||(C_[n]=URL.createObjectURL(new Blob([Uint8Array.from(atob(B_[n]),c=>c.charCodeAt())],{type:"image/jpeg"})));</script>')
 r("await js('model.js');await js('viewer.js');","")
+s=s.replace('spetsyfikatsiia.html','Специфікація.html')
+h=open('site/spetsyfikatsiia.html').read()
+for a_,b_ in(('href="./"','href="Сторінка без інтернету.html"'),('href="spetsyfikatsiia.xlsx"','href="Специфікація.xlsx"')):
+    assert a_ in h;h=h.replace(a_,b_)
+open('/tmp/spets.html','w').write(h)
 s=s.replace('</body>','') 
 s+='\n<script>'+open('site/model.js').read()+'</script>\n<script>'+open('site/viewer.js').read().replace('</script','<\\/script')+'</script>\n'
 open('/tmp/single.html','w').write(s);print(len(s.encode())/1e6,'MB')
