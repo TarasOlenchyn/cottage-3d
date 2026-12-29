@@ -120,9 +120,9 @@ def pillow(n,w,h,t,M,k=48,piping=True):
         S.append(g)
     bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=1e-5);o=_obj(bm,n,M,True)
     return o
-def duvet(n,x0,x1,d0,d1,z,drop,M,foot=True,amp=1.,k=.022,th=.05):
+def duvet(n,x0,x1,d0,d1,z,drop,M,foot=True,amp=1.,k=.022,th=.05,under=None):
     """ковдра: лежить на матраці, краї звисають і хвилюються. z = верх матраца"""
-    R=.05;_SD[0]+=1;sd=_SD[0]
+    R=.05;_SD[0]+=1;sd=_SD[0]-(1 if under is not None else 0);q0=under or 0 # under: зсув від початку ковдри, щоб складки пледа збігалися з її складками
     W2=(x1-x0)/2;xc=(x0+x1)/2;L=d1-d0;arc=R*math.pi/2
     def path(s,half): # s від центра; повертає (зсув, спуск, частка звису)
         a=abs(s);sg=1 if s>=0 else -1
@@ -138,7 +138,7 @@ def duvet(n,x0,x1,d0,d1,z,drop,M,foot=True,amp=1.,k=.022,th=.05):
             else:Q,dz2,hv=q,0,0
             Z=max(dz,dz2) if not(hx and hv) else max(dz,dz2)
             puff=th*min(1,(1-abs(X)/W2)*7+.25)*min(1,j/2.5)*(1-max(hx,hv)*.7)
-            p=Vector((X,-Q,-Z));f=_fold(p*1.0,sd,2.3*amp);wav=.016*math.sin(q*21+3*_N.noise(Vector((q*2,sd,0))))*hx+.014*math.sin(s*19+sd)*hv
+            p=Vector((X,-Q-q0,-Z));f=_fold(p*1.0,sd,2.3*amp);wav=.016*math.sin((q+q0)*21+3*_N.noise(Vector(((q+q0)*2,sd,0))))*hx+.014*math.sin(s*19+sd)*hv
             sx=(1 if X>0 else -1)
             out=.012
             v=Vector((xc+X+(sx*(out+wav+f) if dz>R*.6 else 0),-(d0+Q)-((out+wav+f) if dz2>R*.6 else 0),z-Z+(puff+f if max(dz,dz2)<R*.9 else puff*.2)))

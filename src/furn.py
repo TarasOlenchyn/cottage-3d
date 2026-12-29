@@ -185,7 +185,7 @@ def bed(x,d,z,rot,w=1.96,L=2.09,hh=1.0,name='IKEA MALM 180x200 104.833.33 (2090x
         for s in(-1,1):box('царга',s*w/2 if s<0 else w/2-.05,-w/2+.05 if s<0 else w/2,.05,L,.05,.38,M,.004)
         box('ізніжжя',-w/2+.05,w/2-.05,L-.04,L,.05,.38,M,.004)
         mw=w-.16;box('матрац',-mw/2,mw/2,.05,L-.05,.22,.50,LINEN,.05,5);duvet('ковдра',-mw/2-.012,mw/2+.012,.60,L-.055,.50,.24,LINEN)
-        duvet('плед',-mw/2-.032,mw/2+.032,L-.66,L-.20,.545,.27,THROW,foot=False,amp=.7,th=.02)
+        duvet('плед',-mw/2-.032,mw/2+.032,L-.66,L-.20,.572,.27,THROW,foot=False,amp=1.,th=.02,under=L-1.26)
         k=2 if two else 1
         for i in range(k):
             c=(i-(k-1)/2)*mw/k;p=mw/k-.12
@@ -232,7 +232,7 @@ def bunk(x,d,z,rot):
             for e in(.01,L-.035):
                 for q in(0,.17,.34):box('торцева планка',-w/2+.07,w/2-.07,e,e+.025,z0-.07+q,z0+.03+q,P,.003)
             for i in range(14):box('ламель',-w/2+.03,w/2-.03,.10+.14*i,.15+.14*i,z0-.03,z0-.012,P)
-            box('матрац',-.44,.44,.045,L-.045,z0-.01,z0+.12,LINEN,.04,4);duvet('ковдра',-.40,.40,.60,L-.06,z0+.12,.06,LINEN,foot=False,amp=.8);duvet('плед',-.405,.405,1.30,1.86,z0+.16,.06,THROW if rl else GRN,foot=False,amp=.6,th=.018);o=pillow('подушка',.66,.44,.15,LINEN);o.matrix_world=o.matrix_world@Matrix.Translation((0,-.30,z0+.19))@Matrix.Rotation(math.radians(-85),4,'X')
+            box('матрац',-.44,.44,.045,L-.045,z0-.01,z0+.12,LINEN,.04,4);duvet('ковдра',-.40,.40,.60,L-.06,z0+.12,.06,LINEN,foot=False,amp=.8);duvet('плед',-.405,.405,1.30,1.86,z0+.165,.06,THROW if rl else GRN,foot=False,amp=.8,th=.03,under=.70);o=pillow('подушка',.66,.44,.15,LINEN);o.matrix_world=o.matrix_world@Matrix.Translation((0,-.30,z0+.19))@Matrix.Rotation(math.radians(-85),4,'X')
         for a in(-w/2+.005,w/2-.03):
             for q in(1.27,1.42):box('борт',a,a+.025,.045,L-.045 if a<0 else 1.50,q,q+.08,P,.003)
         with at('драбина',w/2+.012,1.77,0):
