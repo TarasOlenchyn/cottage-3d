@@ -14,7 +14,7 @@ def hull(p):
     try:h=ConvexHull(p);return [[round(float(x),4) for x in p[i]] for i in h.vertices]
     except Exception:return [list(map(float,a)),list(map(float,b))]
 for o in bpy.data.objects:
-    if o.name not in co:continue
+    if o.name not in co or 'трава' in o.name:continue
     if o.type=='MESH':
         n=len(o.data.vertices);v=np.empty(n*3);o.data.vertices.foreach_get('co',v);v=v.reshape(-1,3);M=np.array(o.matrix_world);v=v@M[:3,:3].T+M[:3,3];v[:,1]*=-1
         if n==0:continue

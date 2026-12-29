@@ -4,7 +4,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 // Погляди зсередини: [поверх, камера x, відстань від тильної стіни, висота, ціль x, d, z]
-const IN={kitchen:['F1',3.35,6.9,1.6,3.9,2.4,1.2],living:['F1',2.3,3.75,1.6,4.2,6.4,1.0],bath1:['F1',1.35,1.95,1.6,.4,.6,1.0],kids:['F2',3.98,3.75,4.65,4.55,7.2,4.0],master:['F2',2.6,2.7,4.65,.8,5.6,4.0],bath2:['F2',1.35,1.95,4.65,.4,.6,4.05],lounge:['F3',4.9,2.8,7.7,1.2,5.8,7.0],gym:['F0',2.6,1.4,-.7,4.1,5.6,-1.5],shop:['F0',3.2,3.6,-.7,.6,5.9,-1.3],laundry:['F0',2.0,1.85,-.75,.75,.3,-1.45]};
+const IN={kitchen:['F1',3.35,6.9,1.6,3.9,2.4,1.2],living:['F1',2.3,3.75,1.6,4.2,6.4,1.0],bath1:['F1',1.35,1.95,1.6,.4,.6,1.0],kids:['F2',3.98,3.75,4.65,4.55,7.2,4.0],master:['F2',2.6,2.7,4.65,.8,5.6,4.0],bath2:['F2',1.35,1.95,4.65,.4,.6,4.05],lounge:['F3',4.9,2.8,7.7,1.2,5.8,7.0],gym:['F0',2.6,1.4,-.7,4.1,5.6,-1.5],shop:['F0',3.2,3.6,-.7,.6,5.9,-1.3],laundry:['F0',1.3,1.86,-.75,.75,.3,-1.45]};
 window.startViewer=function(box,status,onPick){
  const w=()=>box.clientWidth,h=()=>box.clientHeight;
  let r;try{r=new T.WebGLRenderer({antialias:true})}catch(e){status('Браузер не підтримує 3D-графіку. Дивись рендери й креслення.');return null}
