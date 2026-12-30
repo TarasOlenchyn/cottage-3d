@@ -43,7 +43,7 @@ const $=i=>document.getElementById(i),keys=Object.keys(ROOMS),phone=innerWidth<i
 const from=h=>ROOMS[h.slice(1)]?h.slice(1):null;
 const spot=(el,h)=>{const b=document.createElement('button');b.textContent=(h.s?h.s+' ':'')+(h.s?FLOORS[ROOMS[h.id].floor]:ROOMS[h.id].name);b.tabIndex=-1;el.append(b)};
 const scenes={};
-for(const [k,r] of Object.entries(ROOMS))scenes[k]={type:'equirectangular',panorama:k+'.jpg?v=1',yaw:r.yaw,pitch:r.pitch,hfov:phone?72:100,
+for(const [k,r] of Object.entries(ROOMS))scenes[k]={type:'equirectangular',panorama:k+'.jpg?v=1',yaw:r.yaw,pitch:r.pitch,hfov:phone?76:108,
  hotSpots:r.hot.map(([p,y,id,s,same])=>({pitch:p,yaw:y,type:'custom',cssClass:'go',createTooltipFunc:spot,createTooltipArgs:{id,s},clickHandlerFunc:()=>go(id,same)}))};
 let cur=from(location.hash)||(ROOMS.kuhnia?'kuhnia':keys[0]);
 const v=pannellum.viewer('pano',{default:{firstScene:cur,autoLoad:true,sceneFadeDuration:700,minHfov:40,maxHfov:110,compass:false,showZoomCtrl:!phone,orientationOnByDefault:false},scenes,
