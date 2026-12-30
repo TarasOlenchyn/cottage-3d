@@ -41,6 +41,7 @@ for c in D.collections:
         if 'трава' in o.name:continue
         n=o.name.split(' · ')[0]
         while len(n)>4 and n[-4]=='.' and n[-3:].isdigit():n=n[:-4]
+        if k in('F2','F3') and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('Ламінат Quick-Step'):n='Підлога й стіна сходів, ламінат IM1854' # однаковий матеріал, оптимізатор зливає їх в одну сітку
         G[(k,n)].append(o)
 new=bpy.data.scenes.new('glb');roots={}
 for k in sorted({a for a,_ in G}):
@@ -50,10 +51,6 @@ for (k,n),obs in G.items():
     bm=bmesh.new();mats=[]
     for o in obs:
         me=bpy.data.meshes.new_from_object(o.evaluated_get(dg))
-        if n.startswith('Акцентна стіна сходів'):   # рельєф 12 мм замінюємо одним листом
-            X=[v.co[:] for v in me.vertices];x0,x1=min(q[0] for q in X),max(q[0] for q in X);z0,z1=min(q[2] for q in X),max(q[2] for q in X);mt=me.materials[0]
-            me=bpy.data.meshes.new('лист');me.from_pydata([(x0,-.006,z0),(x1,-.006,z0),(x1,-.006,z1),(x0,-.006,z1)],[],[(0,1,2,3)]);me.materials.append(mt);u=me.uv_layers.new(name='UVMap')
-            for l in me.loops:c=me.vertices[l.vertex_index].co;u.data[l.index].uv=(c.x/2.44,c.z/2.44)
         if not me.polygons:continue
         me.transform(o.matrix_world)
         if o.matrix_world.determinant()<0:me.flip_normals()
@@ -72,3 +69,6 @@ for (k,n),obs in G.items():
 print('groups',len(G))
 bpy.context.window.scene=new
 bpy.ops.export_scene.gltf(filepath='/home/user/w/out/cottage.glb',export_format='GLB',use_active_scene=True,export_extras=True,export_animations=False,export_yup=True,export_image_format='JPEG',export_jpeg_quality=80)
+# далі стискання для сторінки (flatten/join вимкнено: інакше зникають вузли поверхів і не працюють кнопки «1 поверх», «2 поверх», назви предметів):
+# npx @gltf-transform/cli@4.5.1 optimize out/cottage.glb site/cottage.glb --flatten false --join false --texture-compress webp --texture-size 1024 --compress meshopt
+# site/model.js = 'window.COTTAGE_GLB="' + base64(site/cottage.glb) + '";'

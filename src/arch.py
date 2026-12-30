@@ -15,11 +15,6 @@ LST=mat('Ламінат IM1854 на сходах (волокно вздовж ш
 LST2=mat('Ламінат IM1854 на сходах (поворот)',r=.5,tex='lam_step.png',tile=1.3,rot=90,bump=.05)
 RIBM=mat('Argenta Marlen Slat Aspen 40x120, рельєф',r=.55,tex='slat_aspen.png',tile=1.2,bump=.05)
 SLATW=mat('Рейки: шпон темного дуба, як фасади кухні',r=.42,tex='walnut.png',tile=1.1,bump=.08,tint=(1.0,.84,.74))
-def slatemat():
-    M=mat('Slate-Lite Silver Grey, сланець 1,5 мм',r=.62,tex='slate.png',tile=2.44);nt=M.node_tree;p=nt.nodes['Principled BSDF'];p.inputs['Specular IOR Level'].default_value=.55
-    t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(T+'slate_h.png');t.image.colorspace_settings.name='Non-Color'
-    b=nt.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=1;b.inputs['Distance'].default_value=.006;nt.links.new(t.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],p.inputs['Normal']);return M
-SLATE=slatemat()
 TILE=mat('Cerrad Identity Pearl 60x120',r=.35,tex='tile_grey.png',tile=(.6,1.2),bump=.08)
 TILEB=mat('Керамограніт бежевий 60x120',r=.38,tex='tile_beige.png',tile=(.6,1.2),bump=.08)
 BLACK=mat('Чорний матовий метал',(.018,.018,.02),.42,.6)
@@ -254,20 +249,9 @@ for i in range(9):
     a=4.54-gb*(i+1);zt=-rb*(i+2);poly('бетон',[(a,zt),(a+gb,zt),(a+gb,zt-.2+.0),(a,zt-.2-rb)] if zt-.2-rb>ZB else [(a,zt),(a+gb,zt),(a+gb,max(ZB,zt-.2)),(a,ZB)],0,.87,CONC,'xz')
     box('проступ, ламінат',a-.012,a+gb,0,.87,zt,zt+.012,LST,.004);box('протиковзка смуга',a+.01,a+.05,.03,.84,zt+.012,zt+.0135,BLACK)
 slats('Огорожа сходів у підвал, рейки до стелі',(2.46,.892),(4.53,.892),lambda c:ZB+rb*(1+math.floor((c-2.42)/gb+1e-6))-.10,-.25);NAME[:]=['Поручень пристінний у підвал'];tube('поручень пристінний Ø40',[(2.46,.06,ZB+rb*.8+.9),(4.50,.06,-rb*1.5+.9)],.02,SLATW)
-# ---------- акцентна стіна сходів 2→3: сланець
-def stonewall(n,x0,x1,z0,z1):
-    """рельєф з карти висот, крок 12 мм, до 6 мм"""
-    import numpy as np
-    from PIL import Image
-    H=np.asarray(Image.open(T+'slate_h.png').convert('L')).astype(float)/255;N=H.shape[0]
-    a=int((x1-x0)/.012);b=int((z1-z0)/.012);X=np.linspace(x0,x1,a+1);Z=np.linspace(z0,z1,b+1)
-    bm=bmesh.new();g=[[bm.verts.new((x,-(.003+.0045*H[N-1-int(z/2.44*N)%N,int(x/2.44*N)%N]),z)) for x in X] for z in Z]
-    for j in range(b):
-        for i in range(a):bm.faces.new((g[j][i],g[j][i+1],g[j+1][i+1],g[j+1][i]))
-    NAME[:]=['Акцентна стіна сходів'];from lib import _obj as O_
-    o=O_(bm,n,SLATE,True);uv=o.data.uv_layers[0].data
-    for l in o.data.loops:c=o.data.vertices[l.vertex_index].co;uv[l.index].uv=(c.x/2.44,c.z/2.44)
-use('2 поверх');stonewall('сланець 2 пов.',1.68,W,Z2,Z3-.0);use('Мансарда');stonewall('сланець 3 пов.',2.55,W,Z3,8.70)
+# ---------- акцентна стіна сходів 2→3: той самий ламінат, що на підлозі, дошки вертикально (вибір людини 30.12.2026, дешевше за камінь)
+use('2 поверх');NAME[:]=['Акцентна стіна сходів'];box('ламінат IM1854, 8 мм на клею',1.68,W,0,.010,Z2,Z3,LAM)
+use('Мансарда');NAME[:]=['Акцентна стіна сходів'];box('ламінат IM1854, 8 мм на клею',2.55,W,0,.010,Z3,8.70,LAM)
 # ---------- exterior
 use('Фасад і ділянка');ZG=-1.45
 NAME[:]=['Ґанок'];box('плита ґанку',-.0,2.72,7.27,8.47,-.18,-.0,CONC,.01)

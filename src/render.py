@@ -46,8 +46,7 @@ V={
 '41_kitchen_wall':((2.55,2.95,1.55),(5.35,1.62,1.22),17,16/10,8,0,1.9,'day'),
 '30_basin1':((1.36,.78,1.50),(.66,2.08,1.02),18,4/5,.5,0,1.5,'day'),
 '37_stairs1':((1.90,2.95,1.50),(3.35,.35,1.45),17,4/5,7,0,2.2,'day'),
-'38_stone':((1.82,1.95,Z2+1.55),(3.75,.15,Z2+1.75),16,4/5,2,0,1.7,'day'),
-'39_wood':((1.82,1.95,Z2+1.55),(3.75,.15,Z2+1.75),16,4/5,2,0,1.7,'wood'),
+'39_wood':((1.82,1.95,Z2+1.55),(3.75,.15,Z2+1.75),16,4/5,2,0,1.7,'day'),
 '40_stairs3':((5.25,1.72,Z3+1.60),(2.9,.35,Z3+.95),16,4/5,2.5,0,1.6,'day'),
 '31_basin2':((1.42,.98,Z2+1.55),(.12,1.83,Z2+1.12),19,4/5,.5,0,1.5,'day'),
 '32_hall_door':((1.25,6.78,1.5),(.85,2.6,1.25),19,4/5,2,0,1.6,'day'),
@@ -73,16 +72,7 @@ sun=D.objects['Сонце']
 def portal(x0,x1,d,z0,z1):
     L=D.lights.new('p','AREA');L.shape='RECTANGLE';L.size=x1-x0;L.size_y=z1-z0;L.cycles.is_portal=True;o=D.objects.new('p',L);o.location=((x0+x1)/2,-d,(z0+z1)/2);o.rotation_euler=(-math.pi/2,0,0);sc.collection.objects.link(o);return o
 P=[portal(3.26,5.41,8.0,.12,2.3),portal(3.24,5.4,8.0,Z2+.35,Z2+2.4),portal(.25,2.35,7.3,Z2+.1,Z2+2.42),portal(.52,2.27,8.0,Z3+.8,Z3+1.75),portal(3.53,5.28,8.0,Z3+.8,Z3+1.75)]
-def wood():
-    # варіант Б: той самий ламінат на стіні замість сланцю
-    M=D.materials['Ламінат Quick-Step Impressive IM1854, 1380x190x8']
-    for o in D.objects:
-        if o.name.startswith('Акцентна стіна сходів'):
-            o.data.materials[0]=M;uv=o.data.uv_layers[0].data
-            for v in o.data.vertices:v.co.y=-.010
-            for l in o.data.loops:c=o.data.vertices[l.vertex_index].co;uv[l.index].uv=(c.x/1.52,c.z/2.76)
 for n in names:
-    if V[n][-1]=='wood':wood()
     c,t,lens,asp,sky,sl,ex,mode=V[n]
     co.location=(c[0],-c[1],c[2]);v=Vector((t[0],-t[1],t[2]))-co.location;co.rotation_euler=v.to_track_quat('-Z','Y').to_euler()
     if not mode.startswith(('ax','ext')): # keep verticals straight: level camera + shift
@@ -107,7 +97,7 @@ for n in names:
     for p in P:p.hide_render=mode.startswith(('ax','ext'))
     if mode.startswith('ax'):
         sun.data.energy=1.2
-    plain(mode.startswith('ax'));sc.view_settings.white_balance_temperature=(6500 if mode[:2]=='ax' else 7600) if mode[:2] in('ax','ex') else (5900 if mode in('day','door','wood') else 4300)
+    plain(mode.startswith('ax'));sc.view_settings.white_balance_temperature=(6500 if mode[:2]=='ax' else 7600) if mode[:2] in('ax','ex') else (5900 if mode in('day','door') else 4300)
     hs.inputs['Saturation'].default_value=.32 if mode=='ext' else .6
     # denser glazing of curtains etc untouched
     sc.render.image_settings.file_format='PNG';sc.render.filepath=f'{out}/{n}.png'

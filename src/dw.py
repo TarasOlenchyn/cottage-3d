@@ -23,7 +23,7 @@ def styles(b):
     TH=PS('th',parent=SM,fontName='LB',textColor=H('#ffffff'))
 styles(10.6)
 N=[0];TOT=20;YL=[None]
-TH_={2:['18b_gym','34_gym_tv'],3:['03_living_to_kitchen','07_living_tv'],4:['12_kids','15_master'],5:['20_lounge','17_wardrobe'],6:['41_kitchen_wall','04_kitchen'],7:['23_door_closed','24_door_open'],8:['30_basin1','14_bath2'],11:['01_facade'],12:['37_stairs1'],20:['38_stone','39_wood']}
+TH_={2:['18b_gym','34_gym_tv'],3:['03_living_to_kitchen','07_living_tv'],4:['12_kids','15_master'],5:['20_lounge','17_wardrobe'],6:['41_kitchen_wall','04_kitchen'],7:['23_door_closed','24_door_open'],8:['30_basin1','14_bath2'],11:['01_facade'],12:['37_stairs1'],20:['39_wood','11_corridor2']}
 def thumbs():
     import os;from PIL import Image as Im
     if N[0] not in TH_ or not YL[0]:return

@@ -86,7 +86,7 @@ a(O,'Ламінат','Quick-Step Impressive IM1854, світлий дуб','138�
 a(O,'Профіль на край сходинки','Quick-Step Incizo IM1854 з алюмінієвою основою','215×4,8×1,3',26,35.70,'GBP','https://www.builderdepot.co.uk/quick-step-soft-oak-light-incizo-profile-2-15m-design-qs1854','Ціна орієнтовна: у цьому магазині не було в наявності. Основа для сходів окремо')
 a(O,'Рейкова огорожа сходів','на замовлення, шпон як у кухні','рейки 4×2,5, крок 9, до стелі',1,None,'','','Чотири рівні, аркуш 20; кріплення рахує виконавець','компл.')
 a(O,'Поручень на стіні','на замовлення, у колір рейок','Ø4; три марші',1,None,'','','90 см над сходинкою','компл.')
-a(O,'Акцентна стіна сходів','Slate-Lite Silver Grey, сланець','122×61×0,15',30,51,'EUR','https://www.slate-lite.com/eng/c/slate-lite-1-2mm-.html','Близько 20 м²; ціна «від» за лист, звірити')
+a(O,'Акцентна стіна сходів','Quick-Step Impressive IM1854, той самий ламінат','138×19×0,8',22,23.79,'GBP','https://www.flooringsupplies.co.uk/products/quickstep-impressive-soft-oak-light','Стіна між 2 і 3 поверхом, 20 м² і запас 10 %. Клей і планки окремо. Замовляти разом із підлогою, з однієї партії','м²')
 a(O,'Керамограніт','Cerrad Identity Pearl','60×120',None,None,'','https://cerrad.com/en/products-gb/identity-pearl-60x120/','Підлога й стіни санвузла 2 поверху, пральня, ґанок','м²')
 a(O,'Міжкімнатні двері','Korfad SD','70 і 80×200',6,4710,'UAH','','Ціна орієнтовна; пральня під свій розмір')
 a(O,'Дверні ручки','Comit Novelty A, чорні матові','',6,669.90,'UAH','https://epicentrk.ua/shop/ruchka-dvernaya-comit-novelty-a-matovyy-chernyy.html')
