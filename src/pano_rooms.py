@@ -1,0 +1,19 @@
+# точка камери (x, глибина від тильної стіни, z), небо й експозиція; координати моделі, м
+Z2,Z3,ZB=3.05,6.10,-2.25;E=1.5
+R={
+'vitalnia':dict(p=(3.55,5.45,E),sky=6,ex=1.45),
+'kuhnia':dict(p=(3.3,3.4,E),sky=8,ex=1.6),
+'peredpokii':dict(p=(1.12,5.3,E),sky=2,ex=1.6),
+'sanvuzol1':dict(p=(1.25,1.3,E),sky=.5,ex=1.35),
+'zal':dict(p=(2.3,3.85,ZB+E),sky=.8,ex=1.25),
+'maisternia':dict(p=(1.75,4.8,ZB+E),sky=.8,ex=1.1),
+'pralnia':dict(p=(1.0,1.6,ZB+E),sky=.5,ex=.6),
+'korydor2':dict(p=(2.6,1.65,Z2+E),sky=2,ex=1.45),
+'sanvuzol2':dict(p=(1.25,1.35,Z2+E),sky=.5,ex=1.35),
+'batky':dict(p=(2.42,4.2,Z2+E),sky=3,ex=1.2),
+'dity':dict(p=(4.2,5.4,Z2+E),sky=3,ex=1.0),
+'korydor3':dict(p=(3.6,1.6,Z3+E),sky=2.5,ex=1.3),
+'harderob':dict(p=(1.85,1.4,Z3+E),sky=.3,ex=1.6),
+'vidpochynok':dict(p=(3.0,4.7,Z3+E),sky=3.5,ex=1.3),
+'podviria':dict(p=(3.2,13.2,.45),sky=1,ex=-.1,ext=True),
+}

@@ -67,6 +67,6 @@ print(subprocess.run([sys.executable,'dw.py','pub/kreslennia.pdf'],capture_outpu
 for f in glob.glob('/tmp/pg-*'):os.remove(f)
 subprocess.run('pdftoppm -r 150 -png pub/kreslennia.pdf /tmp/pg',shell=True,check=True)
 for i,f in enumerate(sorted(glob.glob('/tmp/pg-*.png')),1):J(f,f'{I}/arkush-{i:02d}.jpg',None,82);J(f,f'{I}/arkush-{i:02d}-s.jpg',700,80)
-subprocess.run('cp pub/kreslennia.pdf pub/spetsyfikatsiia.xlsx site/; cp src/index.html site/index.html; cp assets/video.jpg site/img/video.jpg; rm -f site/data.json',shell=True)
+subprocess.run('cp pub/kreslennia.pdf pub/spetsyfikatsiia.xlsx site/; cp src/index.html site/index.html; cp assets/video.jpg assets/360.jpg site/img/; rm -f site/data.json',shell=True)
 open('site/data.js','w').write('window.COTTAGE='+json.dumps(dict(gallery=g,sheets=SH,spec=SECS,ideas=IDEAS),ensure_ascii=False,indent=0)+';')
 print(sum(len(x['items']) for x in g),'renders');subprocess.run('du -sh site',shell=True)

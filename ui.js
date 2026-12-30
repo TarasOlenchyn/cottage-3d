@@ -6,7 +6,7 @@ const house=[
 ['Новий дизайн',[['nd','Будинок, двір і сад',B+'#novyi'],['novyi','Новий 2 поверх і дах',B+'novyi-poverkh/'],['maist','Майстерня над гаражами',B+'galereia.html#s20']]],
 ['Тепло й вода',[['opal','План опалення',B+'opalennia/'],['kotel','Газовий котел',B+'kotel/'],['teplo','Утеплення, вода, безпека',B+'uteplennia/']]],
 ['Роботи й документи',[['plan','План робіт і покупок',B+'plan/'],['normy','Норми й дозволи',B+'normy/'],['doc','Технічна документація',B+'dokumentatsiia/']]]],
-cot=[['kot','Котедж',C+'kotedzh/'],['kspec','Специфікація',C+'kotedzh/spetsyfikatsiia.html'],['dim','Мій будинок',B]],
+cot=[['kot','Котедж',C+'kotedzh/'],['k360','Огляд 360°',C+'kotedzh/360/'],['kspec','Специфікація',C+'kotedzh/spetsyfikatsiia.html'],['dim','Мій будинок',B]],
 hub=[['hub','Усі проєкти',C],['kot','Котедж',C+'kotedzh/'],['dim','Будинок',B]];
 const isH=page!=='hub'&&page[0]!=='k'||page==='kotel',L=page==='hub'?hub:cot;
 const lnk=([k,n,u])=>`<a href="${u}"${k===page&&page!=='dim'?' aria-current="page"':''}>${n}</a>`;
