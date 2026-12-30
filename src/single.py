@@ -1,7 +1,11 @@
 # одна сторінка для перегляду без інтернету
 import base64,json,glob,os,re
 s=open('src/index.html').read();b=lambda p:base64.b64encode(open(p,'rb').read()).decode()
-I={os.path.basename(p)[:-4]:b(p) for p in glob.glob('site/img/*.jpg') if 'HERO' not in p}
+from PIL import Image;import io
+def bj(p): # аркуші трохи сильніше стискаємо, щоб файл був до 25 МБ (ліміт копіювання на ноутбук)
+    if 'arkush' not in p:return b(p)
+    o=io.BytesIO();Image.open(p).save(o,'JPEG',quality=62,optimize=True,progressive=True);return base64.b64encode(o.getvalue()).decode()
+I={os.path.basename(p)[:-4]:bj(p) for p in glob.glob('site/img/*.jpg') if 'HERO' not in p}
 def r(o,n):
     global s
     assert o in s,o;s=s.replace(o,n)
