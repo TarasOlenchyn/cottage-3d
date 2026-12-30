@@ -27,7 +27,8 @@ h3{font-size:19px;line-height:1.3;margin:0}li p{margin:3px 0 0}.k{font-weight:50
 [hidden]{display:none!important}footer{padding:40px 0 60px;color:var(--dim);font-size:15px}
 @media(min-width:701px){#ch{flex-wrap:wrap}html{scroll-padding-top:190px}}
 @media(max-width:700px){li{grid-template-columns:1fr}.p{text-align:left}.p a{margin-top:4px}}
-</style></head><body>
+</style><link rel="stylesheet" href="../ui.css">
+</head><body>
 <header><div class="w1"><a href="./">До сторінки котеджу</a><h1>Специфікація котеджу</h1><p>Позицій у списку: 82. Тут меблі, техніка, світильники, двері та матеріали. Ціни з інтернет-магазинів на 29.12.2026, без доставки й монтажу. Де стоїть «ціну не перевірено», дивись її за посиланням.</p><a class="b" href="spetsyfikatsiia.xlsx" download>Завантажити таблицю Excel</a></div></header>
 <div id="bar"><div class="w1"><input id="q" type="search" placeholder="Пошук: Bosch, лампа, IKEA" aria-label="Пошук у специфікації"><div id="ch" role="group" aria-label="Кімната"><button data-r="" aria-pressed="true">Усі кімнати</button><button data-r="Кухня" aria-pressed="false">Кухня</button><button data-r="Вітальня і їдальня" aria-pressed="false">Вітальня і їдальня</button><button data-r="Передпокій" aria-pressed="false">Передпокій</button><button data-r="Санвузол з ванною" aria-pressed="false">Санвузол з ванною</button><button data-r="Санвузол з душем" aria-pressed="false">Санвузол з душем</button><button data-r="Коридори й сходи" aria-pressed="false">Коридори й сходи</button><button data-r="Спальня" aria-pressed="false">Спальня</button><button data-r="Дитяча" aria-pressed="false">Дитяча</button><button data-r="Кімната відпочинку" aria-pressed="false">Кімната відпочинку</button><button data-r="Гардероб" aria-pressed="false">Гардероб</button><button data-r="Тренажерний зал" aria-pressed="false">Тренажерний зал</button><button data-r="Майстерня" aria-pressed="false">Майстерня</button><button data-r="Пральня" aria-pressed="false">Пральня</button><button data-r="Зовні" aria-pressed="false">Зовні</button></div></div></div>
 <main class="w1"><p id="n" aria-live="polite"></p>
@@ -38,4 +39,5 @@ const T=L.map(l=>(l.textContent+' '+l.closest('section').querySelector('h2').tex
 const go=()=>{const w=q.value.toLowerCase().replace(/['’`]/g,'').split(/\s+/).filter(Boolean);let c=0;L.forEach((l,i)=>{const d=l.dataset.w.split('|'),ok=(!r||d.includes(r)||d.includes('Увесь дім'))&&w.every(x=>T[i].includes(x));l.hidden=!ok;c+=ok});
 S.forEach(s=>{const k=s.querySelectorAll('li:not([hidden])').length;s.hidden=!k;s.querySelector('h2 span').textContent=k});n.textContent=c?`Показано позицій: ${c} з ${L.length}`:'Нічого не знайдено. Спробуй інше слово або обери «Усі кімнати».'};
 const up=()=>{const y=document.querySelector('main').offsetTop-document.getElementById('bar').offsetHeight;if(scrollY>y)scrollTo(0,y)};
-q.oninput=()=>{go();up()};B.onclick=e=>{const b=e.target.closest('button');if(!b)return;r=b.dataset.r;for(const x of B.children)x.setAttribute('aria-pressed',x===b);go();up()};go()}</script></body></html>
+q.oninput=()=>{go();up()};B.onclick=e=>{const b=e.target.closest('button');if(!b)return;r=b.dataset.r;for(const x of B.children)x.setAttribute('aria-pressed',x===b);go();up()};go()}</script><script src="../ui.js" data-page="kspec"></script>
+</body></html>

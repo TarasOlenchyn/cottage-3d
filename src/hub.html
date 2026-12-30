@@ -18,9 +18,19 @@ h2{font-size:30px;line-height:1.15;margin:0 0 8px}
 a{color:inherit;text-decoration:none}.r{display:flex;flex-wrap:wrap;gap:0 10px}.r a{display:inline-block;margin-top:18px;background:#f3eee6;color:#23201d;padding:11px 18px;border-radius:4px;font-weight:500}.r a+a{background:none;color:#f3eee6;box-shadow:inset 0 0 0 1px #a89b8b}
 .r a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #f3eee6;outline-offset:3px}
 @media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:none}.c{grid-row:auto;grid-template-rows:auto auto}img{height:auto;aspect-ratio:16/10}}
-</style></head><body>
-<header><h1>3D-проєкти</h1><p>Обери проєкт, щоб подивитися рендери, плани й опис кімнат.</p></header>
+body{background:#ece8e0;color:#23201d;color-scheme:light}header{background:#2f2822;color:#f3eee6;padding-bottom:40px}
+main{gap:16px;padding:16px max(12px,calc((100% - 1240px)/2 + 20px));grid-template-rows:auto auto}
+.c{background:#f8f6f1;border:1px solid #d8d1c5;border-radius:18px;overflow:hidden;gap:0}.c>div,.b>div{background:none;padding:22px clamp(16px,2.4vw,28px) 26px}.c>a{aspect-ratio:16/10}
+.c p{color:#675f56}.r{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin-top:18px}
+.r a,.r a+a{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 12px;border-radius:10px;background:#fff;color:#23201d;box-shadow:inset 0 0 0 1px #d8d1c5}
+.r a:first-child{grid-column:1/-1;background:#2f2822;color:#fff;box-shadow:none}.r a:hover{text-decoration:none;box-shadow:inset 0 0 0 2px #9c4f2b}
+footer{border-color:#d8d1c5;color:#675f56}footer a{color:#23201d}a:focus-visible{outline-color:#9c4f2b}
+@media(max-width:760px){main{grid-template-rows:none}.c>a{aspect-ratio:auto}}
+</style><link rel="stylesheet" href="../ui.css">
+</head><body>
+<header><h1>3D-проєкти</h1><p>Оберіть проєкт або одразу потрібний розділ.</p></header>
 <main>
-<div class="c"><a href="kotedzh/" tabindex="-1" aria-hidden="true"><img src="img/kotedzh.jpg" alt="Кухня з темного дуба й вітальня котеджу"></a><div><h2>Котедж</h2><p>Підвал, два поверхи й мансарда. Рендери, 3D-модель, яку можна обертати, креслення з розмірами та специфікація.</p><p class="r"><a href="kotedzh/">Відкрити котедж</a><a href="kotedzh/spetsyfikatsiia.html">Специфікація</a></p></div></div>
-<div class="c b"><a href="https://tarasolenchyn.github.io/budynok-3d/" tabindex="-1" aria-hidden="true"><img src="img/budynok.jpg" alt="Будинок з двором, гаражами й садом, вигляд згори"></a><div><h2>Мій будинок</h2><p>Базовий проєкт усіх кімнат і окремий новий дизайн з другим поверхом, двором та садом.</p><p class="r"><a href="https://tarasolenchyn.github.io/budynok-3d/">Відкрити будинок</a></p></div></div>
-</main><footer>Автори: <a href="https://www.linkedin.com/in/tarasolenchyn/" target="_blank" rel="noopener">Taras Olenchyn</a> + Claude + Blender</footer></body></html>
+<div class="c"><a href="kotedzh/" tabindex="-1" aria-hidden="true"><img src="img/kotedzh.jpg" alt="Кухня з темного дуба й вітальня котеджу"></a><div><h2>Котедж</h2><p>Підвал, два поверхи й мансарда. Рендери, 3D-модель, яку можна обертати, креслення з розмірами та специфікація.</p><p class="r"><a href="kotedzh/">Відкрити котедж</a><a href="kotedzh/#rendery">Рендери</a><a href="kotedzh/#model">3D-модель</a><a href="kotedzh/#kreslennia">Креслення</a><a href="kotedzh/spetsyfikatsiia.html">Специфікація</a></p></div></div>
+<div class="c b"><a href="https://tarasolenchyn.github.io/budynok-3d/" tabindex="-1" aria-hidden="true"><img src="img/budynok.jpg" alt="Будинок з двором, гаражами й садом, вигляд згори"></a><div><h2>Мій будинок</h2><p>Базовий проєкт усіх кімнат і окремий новий дизайн з другим поверхом, двором та садом.</p><p class="r"><a href="https://tarasolenchyn.github.io/budynok-3d/">Відкрити будинок</a><a href="https://tarasolenchyn.github.io/budynok-3d/osnovnyi/">Меблі й ціни</a><a href="https://tarasolenchyn.github.io/budynok-3d/uteplennia/">Тепло й вода</a><a href="https://tarasolenchyn.github.io/budynok-3d/novyi-poverkh/">Новий 2 поверх</a><a href="https://tarasolenchyn.github.io/budynok-3d/galereia.html">Усі зображення</a></p></div></div>
+</main><footer>Автори: <a href="https://www.linkedin.com/in/tarasolenchyn/" target="_blank" rel="noopener">Taras Olenchyn</a> + Claude + Blender</footer><script src="../ui.js" data-page="hub"></script>
+</body></html>

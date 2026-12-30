@@ -1,0 +1,13 @@
+/* інформація блоками: кожен розділ у своїй картці */
+main>section{padding:12px 0!important;background:none!important;color:var(--u-ink)!important}
+main>section>.w{max-width:1280px;width:calc(100% - 24px);background:var(--u-card);border:1px solid var(--u-line);border-radius:18px;padding:clamp(20px,3.6vw,44px) clamp(14px,3vw,40px)}
+main>section:first-child{padding-top:24px!important}main>section:last-child{padding-bottom:32px!important}
+main>section.dark>.w{background:var(--u-oak);color:var(--u-cream);border-color:var(--u-oak)}
+.head{margin-bottom:24px!important}.head h2{padding-left:14px;border-left:5px solid var(--u-acc);font-size:clamp(24px,3vw,34px)}
+.g{margin-bottom:28px!important}.g figure{background:#fff;border:1px solid var(--u-line);border-radius:12px;overflow:hidden}.g figcaption{padding:10px 12px 14px}
+.d a{background:#fff;border:1px solid var(--u-line);border-radius:12px;overflow:hidden;color:var(--u-ink)}.d img{border:0!important}.d span{padding:10px 12px 14px!important}.d a:hover{border-color:var(--u-ink)}
+ol.i{gap:12px!important}ol.i li{background:#fff;border:1px solid var(--u-line)!important;border-radius:12px;padding:16px!important}
+header img{height:min(48vh,520px)!important}header .w{padding-block:24px 28px!important}h1{font-size:clamp(30px,4.2vw,48px)!important}
+@media(max-width:760px){header img{height:34vh!important}.g{gap:10px!important}.g figure{grid-column:span 3!important}.g figcaption{font-size:13px;padding:8px}.d{gap:10px!important}.d span{font-size:14px}}
+main>section>.w>h2{margin:0 0 14px;padding-left:14px;border-left:5px solid var(--u-acc)}
+body>nav .w{max-width:1280px;margin:auto;padding-inline:20px}

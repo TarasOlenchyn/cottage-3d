@@ -45,9 +45,11 @@ dialog{border:0;padding:0;background:#171411;color:#fff;max-width:none;max-heigh
 footer{padding:36px 0 60px;color:var(--dim);font-size:15px}
 @media(max-width:760px){header .w{grid-template-columns:1fr}.g figure{grid-column:span 6}.g figure.t{grid-column:span 3}.d{grid-template-columns:1fr 1fr}ol.i,.sl{grid-template-columns:1fr}header img{height:48vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
+</style><link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="../blocks.css">
+</head><body>
 <header><img src="img/HERO.jpg" alt="Вигляд від вікна на кухню з темного дуба, острів і обідній стіл" width="1440" height="900"><div class="w"><h1>Котедж на чотирьох рівнях</h1><p>Ескізний проєкт: темний дуб, світлий камінь, приглушені кольори. Меблі, техніка й світильники показано за розмірами реальних моделей, які можна купити.</p><a class="cta" href="spetsyfikatsiia.html">Специфікація: товари й ціни</a></div></header>
-<nav aria-label="Розділи"><div class="w"><a href="../">Усі проєкти</a><a href="spetsyfikatsiia.html">Специфікація</a><a href="#rendery">Рендери</a><a href="#model">3D-модель</a><a href="#kreslennia">Креслення</a><a href="#idei">Ідеї</a><a href="#tochnist">Точність</a></div></nav>
+<nav aria-label="Розділи"><div class="w"><a href="#rendery">Рендери</a><a href="#model">3D-модель</a><a href="#kreslennia">Креслення</a><a href="#idei">Ідеї</a><a href="#tochnist">Точність</a></div></nav>
 <main>
 <section id="rendery"><div class="w"><div class="head"><h2>Рендери</h2><p>Натисни на зображення, щоб відкрити його на весь екран. Стрілки на клавіатурі гортають далі.</p></div><div id="gal"></div></div></section>
 <section id="model" class="dark"><div class="w"><div class="head"><h2>Походи будинком у 3D</h2><p>Обертай пальцем або мишкою, наближай коліщатком. Натисни на предмет, і під моделлю з’явиться його назва та модель.</p></div>
@@ -78,4 +80,5 @@ $('go').onclick=load;
 const wait=async f=>{const v=await load();if(!v)return;const t=()=>window.viewerReady?f(v):setTimeout(t,60);t()};
 $('fl').onclick=e=>{const b=e.target;if(b.dataset.f)wait(v=>{v.floor(b.dataset.f);press(b)});if(b.id==='dv')wait(v=>{const o=v.door();b.setAttribute('aria-pressed',o);b.textContent=o?'Зачинити вхід у підвал':'Відчинити вхід у підвал'})};
 $('ins').onclick=e=>{const b=e.target;if(b.dataset.r)wait(v=>{v.inside(b.dataset.r);press(b)})};
-}</script></body></html>
+}</script><script src="../ui.js" data-page="kot"></script>
+</body></html>

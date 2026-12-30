@@ -1,0 +1,33 @@
+/* спільне оформлення всіх сторінок: верхня панель, блоки, кнопки */
+:root{--ub:56px;--u-bg:#ece8e0;--u-card:#f8f6f1;--u-ink:#23201d;--u-dim:#675f56;--u-oak:#2f2822;--u-line:#d8d1c5;--u-acc:#9c4f2b;--u-cream:#f3eee6}
+html{scroll-padding-top:calc(var(--ub) + 68px)!important}
+.ub{position:sticky;top:0;z-index:20;height:var(--ub);background:#211c18;color:var(--u-cream);display:flex;align-items:center;gap:6px;padding:0 max(12px,calc((100% - 1240px)/2 + 20px));font:500 15px/1.2 "Golos Text",system-ui,"Segoe UI",sans-serif}
+.ub a,.ub button{color:var(--u-cream);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;white-space:nowrap;border:0;background:none;font:inherit;cursor:pointer}
+.ub a:hover,.ub button:hover{background:#463b32}
+.ub .home{font-weight:700;padding-left:0;margin-right:auto}.ub .home:hover{background:none;text-decoration:underline}
+.ub .ls{display:flex;gap:4px}.ub a[aria-current]{background:var(--u-cream);color:var(--u-oak)}
+.ub .mb{display:none}
+.ub a:focus-visible,.ub button:focus-visible,.ub-top:focus-visible{outline:3px solid #e8a06f;outline-offset:2px}
+@media(max-width:980px){.ub .mb{display:inline-flex;box-shadow:inset 0 0 0 1px #665a4e}
+.ub .ls{display:none;position:absolute;left:0;right:0;top:var(--ub);background:#211c18;flex-direction:column;padding:8px 12px 16px;box-shadow:0 12px 24px #0005}
+.ub.open .ls{display:flex}.ub .ls a{min-height:48px;font-size:17px}}
+.ub-top{position:fixed;right:16px;bottom:16px;z-index:15;width:48px;height:48px;border-radius:50%;border:0;background:var(--u-oak);color:#fff;font-size:22px;box-shadow:0 4px 14px #0005;cursor:pointer;display:none}
+.ub-top.on{display:block}
+/* вкладки розділів сторінки */
+body>nav{top:var(--ub)!important;background:var(--u-card)!important;border:0!important;border-bottom:1px solid var(--u-line)!important}
+body>nav .w,body>nav.tabs{display:flex;gap:8px!important;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+body>nav a{flex:none;color:var(--u-ink)!important;background:#fff!important;border:1px solid var(--u-line);border-radius:999px;padding:8px 16px!important;min-height:40px;display:inline-flex;align-items:center;font:500 15px/1.2 "Golos Text",system-ui,sans-serif!important;text-decoration:none!important;white-space:nowrap}
+body>nav a:hover{border-color:var(--u-ink)}
+body>nav a[aria-current]{background:var(--u-oak)!important;border-color:var(--u-oak);color:#fff!important}
+body>nav b{align-self:center;white-space:nowrap}
+/* кнопки */
+.cta,.btn,.act{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px!important;border-radius:10px!important;font-weight:600;text-decoration:none!important;line-height:1.2;transition:filter .15s}
+.cta:hover,.btn:hover,.act:hover{filter:brightness(1.12);text-decoration:none}
+.dlr{display:flex;flex-wrap:wrap;gap:10px}.dlr a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:var(--u-oak);color:#fff!important;font-weight:600;text-decoration:none}.dlr a:hover{filter:brightness(1.2)}
+header .dlr{grid-column:1/-1}header .dlr a{background:var(--u-cream);color:var(--u-oak)!important}
+#spec>.w>a[href$=".xlsx"]{display:inline-flex;align-items:center;min-height:48px;padding:0 18px!important;border-radius:10px;background:#fff;border:1px solid var(--u-line);color:var(--u-ink);font-weight:600;text-decoration:none}
+/* галерея */
+@media(max-width:560px){.g>a{flex:1 1 calc(50% - 8px)!important;max-width:none!important;aspect-ratio:4/3}}
+button:not(.ub button):not(.ub-top),select,input{border-radius:10px}
+header>div>p a.plain{display:none}
+#bar{top:var(--ub)!important}
