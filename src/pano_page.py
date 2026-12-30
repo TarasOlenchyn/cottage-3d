@@ -26,10 +26,18 @@ L=[('kuhnia','vitalnia',(3.6,5.4,.7),'',1),('vitalnia','kuhnia',(3.0,3.2,.7),'',
 ('korydor3','vidpochynok',(4.5,2.3,Z3+1.0),'',1),('vidpochynok','korydor3',(4.5,2.3,Z3+1.0),'',1)]
 def ang(a,b):
     dx,dy,dz=b[0]-a[0],a[1]-b[1],b[2]-a[2];return max(-14,round(math.degrees(math.atan2(dz,math.hypot(dx,dy))),1)),round(math.degrees(math.atan2(dx,dy)),1)
+def sun(im): # сонце з HDRI після знешумлення має темне кільце: замальовуємо білим
+    from PIL import ImageDraw,ImageFilter
+    w,h=im.size;c=(round((125+180)/360*w),round((90-11)/180*h));q=w//60;box=(c[0]-q,c[1]-q,c[0]+q,c[1]+q);t=im.crop(box);g=t.convert('L')
+    P=[(x,y) for x in range(2*q) for y in range(2*q) if g.getpixel((x,y))<150]
+    if not P:return im
+    x0,x1,y0,y1=min(p[0] for p in P),max(p[0] for p in P),min(p[1] for p in P),max(p[1] for p in P);m=Image.new('L',t.size,0)
+    print('сонце',x0,x1,y0,y1,'з',2*q);e=w//250
+    ImageDraw.Draw(m).ellipse((x0-e,y0-e,x1+e,y1+e),fill=255);t.paste((255,255,255),(0,0),m.filter(ImageFilter.GaussianBlur(e/3)));im.paste(t,box);return im
 ready=[k for k in N if os.path.exists(f'{SRC}/{k}.png')];D={}
 F=['Підвал','1 поверх','2 поверх','Мансарда']
 for k in ready:
-    n,f,l=N[k];p=R[k]['p'];im=Image.open(f'{SRC}/{k}.png').convert('RGB');im.save(f'{OUT}/{k}.jpg',quality=86,progressive=True,optimize=True)
+    n,f,l=N[k];p=R[k]['p'];im=Image.open(f'{SRC}/{k}.png').convert('RGB');im=sun(im) if k=='podviria' else im;im.save(f'{OUT}/{k}.jpg',quality=86,progressive=True,optimize=True)
     D[k]=dict(name=n,floor=f,yaw=ang(p,(*l,p[2]))[1],pitch=8 if k=='podviria' else -8,hot=[[*ang(p,q),b,s,same] for a,b,q,s,same in L if a==k and b in ready])
 t=open(H+'/pano.html',encoding='utf8').read().replace('/*ROOMS*/',json.dumps(D,ensure_ascii=False)).replace('/*FLOORS*/',json.dumps(F,ensure_ascii=False))
 open(OUT+'/index.html','w',encoding='utf8').write(t)
