@@ -3,6 +3,7 @@
 **Спільна сторінка: https://tarasolenchyn.github.io/cottage-3d/**
 
 - [Котедж](https://tarasolenchyn.github.io/cottage-3d/kotedzh/): рендери, 3D-модель у браузері, 20 аркушів креслень (зокрема схеми розстановки меблів з відступами), специфікація
+- [Відеотур котеджем на YouTube](https://www.youtube.com/watch?v=e5GvvHsIXUg), 4 хвилини
 - [Будинок](https://tarasolenchyn.github.io/budynok-3d/): окремий проєкт в окремому репозиторії
 
 ## Що де лежить
